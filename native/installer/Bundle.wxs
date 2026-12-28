@@ -1,0 +1,57 @@
+<!-- WiX v4 Burn Bootstrapper Bundle: Detects & installs VC++ 2015-2022 x64 Redistributable only if missing/outdated -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+
+  <?ifndef ProductVersion ?>
+    <?define ProductVersion = "1.0.0" ?>
+  <?endif ?>
+
+  <Bundle Name="ScamScaler Setup"
+          Version="$(var.ProductVersion)"
+          Manufacturer="Scamer2005"
+          UpgradeCode="94E1D6B2-6F0B-4A11-9D48-2F038B12B770"
+          IconSourceFile="$(sys.SOURCEFILEDIR)..\resources\scamscaler.ico">
+
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication
+          Theme="hyperlinkLicense"
+          LicenseUrl="https://github.com/Scamer2005/ScamScaler/blob/main/LICENSE"
+          LogoFile="$(sys.SOURCEFILEDIR)..\resources\scamscaler.png" />
+    </BootstrapperApplication>
+
+    <!-- Registry check for installed Microsoft VC++ 2015-2022 Redistributable (x64) -->
+    <util:RegistrySearch Id="VcRedistInstalled"
+                         Root="HKLM"
+                         Key="SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64"
+                         Value="Installed"
+                         Variable="VcRedistX64Installed" />
+
+    <util:RegistrySearch Id="VcRedistVersion"
+                         Root="HKLM"
+                         Key="SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64"
+                         Value="Version"
+                         Variable="VcRedistX64Version" />
+
+    <Chain>
+      <!-- Only runs when VC++ x64 is missing or older than 14.38 (never reinstalls compatible versions) -->
+      <ExePackage Id="VcRedistX64"
+                  DisplayName="Microsoft Visual C++ 2015–2022 Redistributable (x64)"
+                  Cache="remove"
+                  Compressed="no"
+                  PerMachine="yes"
+                  Permanent="yes"
+                  Vital="yes"
+                  SourceFile="$(sys.SOURCEFILEDIR)prereq\vc_redist.x64.exe"
+                  DownloadUrl="https://aka.ms/vs/17/release/vc_redist.x64.exe"
+                  InstallArguments="/install /quiet /norestart"
+                  DetectCondition="VcRedistX64Installed = 1 AND VcRedistX64Version &gt;= v14.38.0.0" />
+
+      <!-- Standalone ScamScaler MSI package (does NOT touch NVIDIA GPU drivers) -->
+      <MsiPackage Id="ScamScalerMsi"
+                  SourceFile="$(var.MsiPath)"
+                  DisplayInternalUI="no"
+                  Vital="yes" />
+    </Chain>
+  </Bundle>
+</Wix>

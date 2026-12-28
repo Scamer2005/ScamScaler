@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "scamscaler",
+  "version": "1.0.0",
+  "description": "GTX 1060-optimized PS5 Remote Play, capture, RIFE Vulkan interpolation and color grading desktop app.",
+  "dependencies": [
+    "ffmpeg",
+    "ncnn",
+    "opus",
+    "openssl",
+    "protobuf",
+    "nlohmann-json",
+    "vulkan-headers",
+    "vulkan-loader"
+  ],
+  "overrides": []
+}

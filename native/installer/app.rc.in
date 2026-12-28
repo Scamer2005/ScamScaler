@@ -1,0 +1,32 @@
+#include <windows.h>
+
+IDI_ICON1 ICON "@SCAMSCALER_ICON_PATH@"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+PRODUCTVERSION  @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0x0L
+FILEOS          VOS__WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040704b0"
+        BEGIN
+            VALUE "CompanyName",      "Scamer2005"
+            VALUE "FileDescription",  "ScamScaler — GTX 1060 Console Gaming & Frame Generation"
+            VALUE "FileVersion",      "@PROJECT_VERSION@.0"
+            VALUE "InternalName",     "ScamScaler"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 Scamer2005 (AGPL-3.0)"
+            VALUE "OriginalFilename", "ScamScaler.exe"
+            VALUE "ProductName",      "ScamScaler"
+            VALUE "ProductVersion",   "@PROJECT_VERSION@"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0407, 1200
+    END
+END

@@ -1,0 +1,127 @@
+<!-- WiX Toolset v4 MSI Definition for ScamScaler (Standalone x64 Installer) -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <?ifndef ProductVersion ?>
+    <?define ProductVersion = "1.0.0" ?>
+  <?endif ?>
+  <?ifndef DeployDir ?>
+    <?define DeployDir = "..\dist\deploy\ScamScaler" ?>
+  <?endif ?>
+
+  <!-- Permanent UpgradeCode — NEVER change across releases -->
+  <Package Name="ScamScaler"
+           Manufacturer="Scamer2005"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="7C5A8F1E-42B9-4D8B-9E3A-6A12F5E8C104"
+           Scope="perMachine"
+           InstallerVersion="500"
+           Compressed="yes">
+
+    <!-- Reliable in-place Major Upgrade: blocks accidental downgrades, replaces old binaries cleanly -->
+    <MajorUpgrade DowngradeErrorMessage="A newer version of ScamScaler is already installed."
+                  Schedule="afterInstallInitialize"
+                  AllowSameVersionUpgrades="no" />
+
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!-- Embedded multi-resolution Windows application icon (16..256 px) -->
+    <?ifndef IconPath ?>
+      <?define IconPath = "$(sys.SOURCEFILEDIR)..\resources\scamscaler.ico" ?>
+    <?endif ?>
+    <Icon Id="ScamScalerIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="ScamScalerIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/Scamer2005/ScamScaler" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/Scamer2005/ScamScaler/issues" />
+    <Property Id="ARPNOREPAIR" Value="no" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+
+    <!-- Note: User data lives strictly in %AppData%\ScamScaler and %LocalAppData%\ScamScaler
+         and is NEVER placed inside INSTALLFOLDER or removed on upgrade/uninstall. -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="ScamScaler">
+        <Directory Id="ShadersFolder" Name="shaders" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="ScamScaler" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <Component Id="MainExecutable" Guid="B81D3A22-9F14-4C0E-B329-55C07A94E001">
+        <File Id="ScamScalerExe" Source="$(var.DeployDir)\ScamScaler.exe" KeyPath="yes" />
+        <RegistryValue Root="HKLM"
+                       Key="Software\Scamer2005\ScamScaler"
+                       Name="InstallPath"
+                       Type="string"
+                       Value="[INSTALLFOLDER]" />
+        <RegistryValue Root="HKLM"
+                       Key="Software\Scamer2005\ScamScaler"
+                       Name="InstalledVersion"
+                       Type="string"
+                       Value="$(var.ProductVersion)" />
+      </Component>
+
+      <Component Id="LicenseDocs" Guid="B81D3A22-9F14-4C0E-B329-55C07A94E002">
+        <File Id="ThirdPartyNotices" Source="$(var.DeployDir)\THIRD_PARTY_NOTICES.md" KeyPath="yes" />
+        <File Id="LicenseCompliance" Source="$(var.DeployDir)\LICENSE_AND_COMPLIANCE.md" />
+      </Component>
+    </ComponentGroup>
+
+    <ComponentGroup Id="ShaderComponents" Directory="ShadersFolder">
+      <Component Id="CoreShaders" Guid="B81D3A22-9F14-4C0E-B329-55C07A94E003">
+        <File Id="ColorGradeHlsl" Source="$(var.DeployDir)\shaders\color_grade.hlsl" KeyPath="yes" />
+        <File Id="ColorGradeComp" Source="$(var.DeployDir)\shaders\color_grade.comp" />
+      </Component>
+    </ComponentGroup>
+
+    <ComponentGroup Id="StartMenuShortcuts" Directory="ApplicationProgramsFolder">
+      <Component Id="ApplicationShortcut" Guid="B81D3A22-9F14-4C0E-B329-55C07A94E004">
+        <Shortcut Id="StartMenuShortcut"
+                  Name="ScamScaler"
+                  Description="Smoother games and better colors"
+                  Target="[INSTALLFOLDER]ScamScaler.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="ScamScalerIcon.ico" />
+        <RemoveFolder Id="CleanUpShortCut" Directory="ApplicationProgramsFolder" On="uninstall" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\Scamer2005\ScamScaler"
+                       Name="StartMenuShortcut"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <ComponentGroup Id="DesktopShortcuts" Directory="DesktopFolder">
+      <Component Id="DesktopShortcutComp" Guid="B81D3A22-9F14-4C0E-B329-55C07A94E005">
+        <Shortcut Id="DesktopShortcut"
+                  Name="ScamScaler"
+                  Description="Smoother games and better colors"
+                  Target="[INSTALLFOLDER]ScamScaler.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="ScamScalerIcon.ico" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\Scamer2005\ScamScaler"
+                       Name="DesktopShortcut"
+                       Type="integer"
+                       Value="1"
+                       KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <Feature Id="ProductFeature" Title="ScamScaler" Level="1" AllowAbsent="no">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentGroupRef Id="ShaderComponents" />
+      <!-- Auto-generated by build-release.ps1 from windeployqt output (Qt6 DLLs, QML, plugins, VC++ runtime) -->
+      <ComponentGroupRef Id="DeployedRuntimeFiles" />
+      <ComponentGroupRef Id="StartMenuShortcuts" />
+      <ComponentGroupRef Id="DesktopShortcuts" />
+    </Feature>
+
+    <ui:WixUI Id="WixUI_InstallDir" />
+  </Package>
+</Wix>

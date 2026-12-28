@@ -1,0 +1,69 @@
+name: Release ScamScaler MSI (Windows x64)
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Semantic version (e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-msi:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Sync VERSION file
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $v = "${{ inputs.version }}"
+          } else {
+            $v = "${{ github.ref_name }}".TrimStart('v')
+          }
+          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "Invalid semantic version: $v" }
+          Set-Content -Path "native\VERSION.txt" -Value $v -NoNewline
+
+      - name: Install Qt 6.6 (MSVC 2019 x64)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.6.3"
+          arch: "win64_msvc2019_64"
+          modules: "qtmultimedia"
+
+      - name: Install Ninja & WiX v4
+        shell: pwsh
+        run: |
+          choco install ninja -y
+          dotnet tool install --global wix --version 4.0.5
+          wix extension add -g WixToolset.UI.wixext/4.0.5 WixToolset.Bal.wixext/4.0.5 WixToolset.Util.wixext/4.0.5
+
+      - name: Setup Vulkan SDK
+        uses: humbletim/setup-vulkan-sdk@v1.2.0
+        with:
+          vulkan-query-version: "1.3.290"
+
+      - name: Run automated Windows Release Build & MSI Verification
+        shell: pwsh
+        run: |
+          .\native\build-release.ps1 -QtDir "$env:Qt6_Dir"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            native/dist/ScamScaler-Setup-*.msi
+            native/dist/SHA256SUMS.txt
+          generate_release_notes: true
+          prerelease: false

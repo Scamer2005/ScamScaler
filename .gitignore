@@ -1,0 +1,15 @@
+# Native Windows CMake / Qt / WiX build artifacts
+native/build/
+native/dist/
+build/
+dist/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.log
+*.user
+.vs/
+.DS_Store
+Thumbs.db

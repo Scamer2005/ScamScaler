@@ -1,0 +1,6 @@
+{
+  "name": "ScamScaler",
+  "description": "GTX 1060-optimierte Veyra-Alternative für PS5 Remote Play, Capture Cards, Echtzeit-Frame-Generation (RIFE Vulkan), Farbkorrektur, Tastatur/Maus-Übersetzung und MSI-Deployment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
