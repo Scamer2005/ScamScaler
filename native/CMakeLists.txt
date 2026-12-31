@@ -39,6 +39,7 @@ add_library(scamscaler_core STATIC
     src/pipeline/ColorGradingMath.cpp
     src/pipeline/PipelineSupervisor.cpp
     src/input/KmTranslator.cpp
+    src/input/Ps5InputMapper.cpp
     src/updater/SemVer.cpp
 )
 target_include_directories(scamscaler_core PUBLIC src)
@@ -139,6 +140,11 @@ if(WIN32)
             set(CHIAKI_ENABLE_GUI OFF CACHE BOOL "" FORCE)
             set(CHIAKI_ENABLE_CLI OFF CACHE BOOL "" FORCE)
             set(CHIAKI_ENABLE_TESTS OFF CACHE BOOL "" FORCE)
+            set(CHIAKI_ENABLE_STEAM_SHORTCUT OFF CACHE BOOL "" FORCE)
+            set(CHIAKI_ENABLE_STEAMDECK_NATIVE "OFF" CACHE STRING "" FORCE)
+            set(CHIAKI_ENABLE_SETSU "OFF" CACHE STRING "" FORCE)
+            set(CHIAKI_ENABLE_FFMPEG_DECODER "OFF" CACHE STRING "" FORCE)
+            set(CHIAKI_ENABLE_PI_DECODER "OFF" CACHE STRING "" FORCE)
             add_subdirectory(third_party/chiaki-ng third_party/chiaki-ng-build EXCLUDE_FROM_ALL)
             target_link_libraries(ScamScaler PRIVATE chiaki-lib)
             target_compile_definitions(ScamScaler PRIVATE SCAMSCALER_HAS_CHIAKI=1)
@@ -176,6 +182,9 @@ if(WIN32)
     install(TARGETS ScamScaler RUNTIME DESTINATION .)
     install(FILES THIRD_PARTY_NOTICES.md LICENSE_AND_COMPLIANCE.md DESTINATION .)
     install(DIRECTORY shaders/ DESTINATION shaders)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/resources/models")
+        install(DIRECTORY resources/models/ DESTINATION models)
+    endif()
 endif()
 
 if(SCAMSCALER_BUILD_TESTS)

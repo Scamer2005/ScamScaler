@@ -1,0 +1,416 @@
+[7/14] Konfiguriere x64 Release Build mit CMake + Ninja
+-- Running vcpkg install
+C:\Users\Oliver\AppData\Local\vcpkg\registries\git-trees\df744c49206048a972381bdd894dce31049e2626\vcpkg.json: warning: $.license (an SPDX license expression): Unknown license identifier 'HPND-Kevlin-Henney'. Known values are listed at https://spdx.org/licenses/
+  on expression: Apache-2.0 AND MIT AND HPND-Kevlin-Henney
+                                        ^
+Detecting compiler hash for triplet x64-windows...
+Compiler found: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+The following packages are already installed:
+  * abseil:x64-windows@20260817.0 -- git+https://github.com/microsoft/vcpkg@ffa24bddc274f950e2484dbf4f55a5fd8def7cbd
+    ffmpeg[avcodec,avdevice,avfilter,avformat,core,swresample,swscale]:x64-windows@9.1#4 -- git+https://github.com/microsoft/vcpkg@c277b9b01b1e542511b4e2010573dc2fb2519bcb
+  * ffmpeg-bin2c:x64-windows@9.1 -- git+https://github.com/microsoft/vcpkg@9b7b119baebf760cdbc7527abe1874b7d6287249
+    json-c:x64-windows@0.19-20260627#1 -- git+https://github.com/microsoft/vcpkg@25deea1a1a70dd1ede2798be21060e5dddd08347
+    libevent[core,thread]:x64-windows@2.1.12+20230128#2 -- git+https://github.com/microsoft/vcpkg@d5b42cade60e708e96198844e0a2685f5c3eddaa
+    miniupnpc:x64-windows@2.3.4 -- git+https://github.com/microsoft/vcpkg@a81a121db9daecbcd37fe461081795366f96927e
+    nlohmann-json:x64-windows@3.12.0#2 -- git+https://github.com/microsoft/vcpkg@ac3b8821cf486e45dd543bef2a4ba1d1ba230258
+    openssl:x64-windows@3.5.10 -- git+https://github.com/microsoft/vcpkg@baf50c875c8bbf5c1f5481e80d85f1b4eaa72f89
+    opus:x64-windows@1.6.1 -- git+https://github.com/microsoft/vcpkg@63d615e768adfa3b03dc58d1f1fe3712b90de5f6
+  * pkgconf:x64-windows@3.0.12 -- git+https://github.com/microsoft/vcpkg@cb0d30c96381fb02a15bb69c53543e75f4cafa20
+    protobuf:x64-windows@7.37.1 -- git+https://github.com/microsoft/vcpkg@d10b86e31443ff2fd8db07f588f9de9c572e6380
+  * utf8-range:x64-windows@7.36.2 -- git+https://github.com/microsoft/vcpkg@013aa7288c8f00b6561ace1a01b39c8da5686185
+  * vcpkg-cmake:x64-windows@2026-12-15 -- git+https://github.com/microsoft/vcpkg@fa4d1613807ec1e2af70fbee3046aa0b6f2813f9
+  * vcpkg-cmake-config:x64-windows@2026-07-21 -- git+https://github.com/microsoft/vcpkg@51befcb03097f8d19c1c59f9ec3625e69d85322a
+  * vcpkg-cmake-get-vars:x64-windows@2026-12-18 -- git+https://github.com/microsoft/vcpkg@e18081f6ca4ab9745043347eafab0bdd2cc2e4a4
+  * vcpkg-pkgconfig-get-modules:x64-windows@2024-04-03 -- git+https://github.com/microsoft/vcpkg@6845369c8cb7d3c318e8e3ae92fd2b7570a756ca
+  * vcpkg-tool-meson:x64-windows@1.12.1#2 -- git+https://github.com/microsoft/vcpkg@78475c1c9137887a9451f8bb9d953c35a18df2e7
+    vulkan-headers:x64-windows@1.4.363.0 -- git+https://github.com/microsoft/vcpkg@0785e12434536ed69000cf9b16efaaf0e036a0a0
+    vulkan-loader:x64-windows@1.4.363.0#1 -- git+https://github.com/microsoft/vcpkg@df744c49206048a972381bdd894dce31049e2626
+The following packages will be rebuilt:
+    ncnn[core,vulkan]:x64-windows@20261020 -- git+https://github.com/microsoft/vcpkg@95604eb2132bf0555622b2287989e268a8fe6876
+The following packages will be built and installed:
+  * glslang:x64-windows@16.7.0 -- git+https://github.com/microsoft/vcpkg@0a488823d8ed48ed322497e43e3fac1fa92ff2bf
+  * vulkan:x64-windows@2023-12-17 -- git+https://github.com/microsoft/vcpkg@3e8d64ec799440b97c7151f97dd00a53e8e1b5ea
+Additional packages (*) will be modified to complete this operation.
+Restored 0 package(s) from C:\Users\Oliver\AppData\Local\vcpkg\archives in 6.23 ms. Use --debug to see more details.
+Removing 1/4 ncnn:x64-windows
+Elapsed time to handle ncnn:x64-windows: 169 ms
+Installing 2/4 vulkan:x64-windows@2023-12-17...
+Building vulkan:x64-windows@2023-12-17...
+C:\Users\Oliver\AppData\Local\vcpkg\registries\git-trees\3e8d64ec799440b97c7151f97dd00a53e8e1b5ea: info: installing from git registry git+https://github.com/microsoft/vcpkg@3e8d64ec799440b97c7151f97dd00a53e8e1b5ea
+-- Configuring x64-windows
+-- Found Vulkan 1.4.363 (C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/x64-windows/lib/vulkan-1.lib)
+-- Installing: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/vulkan_x64-windows/share/vulkan/detect-vulkan/CMakeLists.txt
+-- Installing: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/vulkan_x64-windows/share/vulkan/detect-vulkan/vulkan-result.cmake.in
+-- Installing: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/vulkan_x64-windows/share/vulkan/usage
+-- Skipping post-build validation due to VCPKG_POLICY_EMPTY_PACKAGE
+Starting submission of vulkan:x64-windows@2023-12-17 to 1 binary cache(s) in the background
+Elapsed time to handle vulkan:x64-windows: 4.6 s
+vulkan:x64-windows package ABI: d829ba1eb943c5d53dea4f018b1ab2296607f6d5d350c467e5bd2248186a6c34
+Installing 3/4 glslang:x64-windows@16.7.0...
+Building glslang:x64-windows@16.7.0...
+C:\Users\Oliver\AppData\Local\vcpkg\registries\git-trees\0a488823d8ed48ed322497e43e3fac1fa92ff2bf: info: installing from git registry git+https://github.com/microsoft/vcpkg@0a488823d8ed48ed322497e43e3fac1fa92ff2bf
+-- Note: glslang only supports static library linkage. Building static library.
+Downloading https://github.com/KhronosGroup/glslang/archive/16.7.0.tar.gz -> KhronosGroup-glslang-16.7.0.tar.gz
+Successfully downloaded KhronosGroup-glslang-16.7.0.tar.gz
+-- Extracting source C:/Users/Oliver/AppData/Local/vcpkg/downloads/KhronosGroup-glslang-16.7.0.tar.gz
+-- Using source at C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/blds/glslang/src/16.7.0-fec9ba02a3.clean
+-- Configuring x64-windows
+-- Building x64-windows-dbg
+-- Building x64-windows-rel
+-- Installing: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/glslang_x64-windows/share/glslang/usage
+-- Installing: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/glslang_x64-windows/share/glslang/copyright
+-- Performing post-build validation
+Starting submission of glslang:x64-windows@16.7.0 to 1 binary cache(s) in the background
+Elapsed time to handle glslang:x64-windows: 1.4 min
+glslang:x64-windows package ABI: 6c73f25866b773d9d19056214babe34d12c610a39b0fad13240864a5c7728405
+Completed submission of vulkan:x64-windows@2023-12-17 to 1 binary cache(s) in 185 ms
+Installing 4/4 ncnn[core,vulkan]:x64-windows@20261020...
+Building ncnn[core,vulkan]:x64-windows@20261020...
+C:\Users\Oliver\AppData\Local\vcpkg\registries\git-trees\95604eb2132bf0555622b2287989e268a8fe6876: info: installing from git registry git+https://github.com/microsoft/vcpkg@95604eb2132bf0555622b2287989e268a8fe6876
+-- Using cached Tencent-ncnn-20261020.tar.gz
+-- Extracting source C:/Users/Oliver/AppData/Local/vcpkg/downloads/Tencent-ncnn-20261020.tar.gz
+-- Using source at C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/blds/ncnn/src/20261020-a105a57203.clean
+-- Configuring x64-windows
+-- Building x64-windows-dbg
+-- Building x64-windows-rel
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ncnn_x64-windows/lib/pkgconfig/ncnn.pc
+-- Using cached msys2-mingw-w64-x86_64-pkgconf-1~2.4.3-1-any.pkg.tar.zst
+-- Using cached msys2-msys2-runtime-3.6.2-2-x86_64.pkg.tar.zst
+-- Using msys root at C:/Users/Oliver/AppData/Local/vcpkg/downloads/tools/msys2/9272adbcaf19caef
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ncnn_x64-windows/debug/lib/pkgconfig/ncnn.pc
+-- Installing: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ncnn_x64-windows/share/ncnn/copyright
+-- Performing post-build validation
+Starting submission of ncnn[core,vulkan]:x64-windows@20261020 to 1 binary cache(s) in the background
+Elapsed time to handle ncnn:x64-windows: 18 min
+ncnn:x64-windows package ABI: 61f741a44ef5a5543639e155614dd814537fbe87cb751e1a60a9ac54dd27718d
+Installed contents are licensed to you by owners. Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Some packages did not declare an SPDX license. Check the `copyright` file for each package for more information about their licensing.
+Packages installed in this vcpkg installation declare the following licenses:
+BSD-3-Clause
+Zlib
+ffmpeg provides CMake integration:
+
+  find_package(FFMPEG REQUIRED)
+  target_include_directories(main PRIVATE ${FFMPEG_INCLUDE_DIRS})
+  target_link_directories(main PRIVATE ${FFMPEG_LIBRARY_DIRS})
+  target_link_libraries(main PRIVATE ${FFMPEG_LIBRARIES})
+
+ffmpeg provides pkg-config modules:
+
+  # FFmpeg codec library
+  libavcodec
+
+  # FFmpeg device handling library
+  libavdevice
+
+  # FFmpeg audio/video filtering library
+  libavfilter
+
+  # FFmpeg container format library
+  libavformat
+
+  # FFmpeg utility library
+  libavutil
+
+  # FFmpeg audio resampling library
+  libswresample
+
+  # FFmpeg image rescaling library
+  libswscale
+
+json-c provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(json-c CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE json-c::json-c)
+
+json-c provides pkg-config modules:
+
+  # A JSON implementation in C
+  json-c
+
+libevent provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(Libevent CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE libevent::core libevent::extra)
+
+libevent provides pkg-config modules:
+
+  # libevent is an asynchronous notification event loop library
+  libevent
+
+  # libevent_core
+  libevent_core
+
+  # libevent_extra
+  libevent_extra
+
+miniupnpc provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(miniupnpc CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE miniupnpc::miniupnpc)
+
+miniupnpc provides pkg-config modules:
+
+  # UPnP IGD client lightweight library
+  miniupnpc
+
+Vulkan-Headers provides official find_package support:
+
+    find_package(VulkanHeaders CONFIG)
+    target_link_libraries(main PRIVATE Vulkan::Headers)
+
+The package vulkan-loader provides the vulkan loader.
+Please be aware of https://github.com/KhronosGroup/Vulkan-Loader/blob/main/docs/LoaderApplicationInterface.md#bundling-the-loader-with-an-application
+
+ncnn provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(ncnn CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE ncnn)
+
+ncnn provides pkg-config modules:
+
+  # high-performance neural network inference framework optimized for the mobile platform
+  ncnn
+
+The package nlohmann-json provides CMake targets:
+
+    find_package(nlohmann_json CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json)
+
+The package nlohmann-json can be configured to not provide implicit conversions via a custom triplet file:
+
+    set(nlohmann-json_IMPLICIT_CONVERSIONS OFF)
+
+For more information, see the docs here:
+
+    https://json.nlohmann.me/api/macros/json_use_implicit_conversions/
+
+openssl is compatible with built-in CMake targets:
+
+  find_package(OpenSSL REQUIRED)
+  target_link_libraries(main PRIVATE OpenSSL::SSL)
+  target_link_libraries(main PRIVATE OpenSSL::Crypto)
+
+opus provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(Opus CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE Opus::opus)
+
+opus provides pkg-config modules:
+
+  # Opus IETF audio codec ( build)
+  opus
+
+protobuf provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(protobuf CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE protobuf::libupb protobuf::libprotoc protobuf::libprotobuf protobuf::libprotobuf-lite)
+
+protobuf provides pkg-config modules:
+
+  # Google's Data Interchange Format
+  protobuf-lite
+
+  # Google's Data Interchange Format
+  protobuf
+
+Completed submission of glslang:x64-windows@16.7.0 to 1 binary cache(s) in 14 s
+Waiting for 1 remaining binary cache submissions...
+Completed submission of ncnn[core,vulkan]:x64-windows@20261020 to 1 binary cache(s) in 10 s (1/1)
+All requested installations completed successfully in: 20 min
+-- Running vcpkg install - done
+-- Vulkan SDK gefunden: 1.4.363
+-- Checking for one of the modules 'speexdsp'
+-- Checking for module 'speexdsp'
+--   Package 'speexdsp' not found
+-- Speex DSP not found echo cancelling and noise suppression disabled
+CMake Warning (dev) at C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/vcpkg/scripts/buildsystems/vcpkg.cmake:908 (_find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+Call Stack (most recent call first):
+  third_party/chiaki-ng/CMakeLists.txt:121 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Could NOT find nanopb (missing: nanopb_DIR)
+-- Python install dir: C:/Users/Oliver/AppData/Local/Python/pythoncore-3.14-64/Lib/site-packages
+-- Checking for module 'libidn2'
+--   Package 'libidn2' not found
+-- Using CMake version 3.31.6
+-- curl version=[8.11.1-DEV]
+-- CMake platform flags: WIN32 MSVC VCPKG
+-- Performing Test HAVE_WIN32_WINNT
+-- Performing Test HAVE_WIN32_WINNT - Success
+-- Found _WIN32_WINNT=0x0a00
+-- Could NOT find Perl (missing: PERL_EXECUTABLE)
+CMake Warning at build/release/third_party/chiaki-ng-build/third-party/curl-patched-source/CMakeLists.txt:464 (message):
+  Perl not found.  Will not build manuals.
+
+
+-- Could NOT find ZLIB (missing: ZLIB_LIBRARY ZLIB_INCLUDE_DIR)
+-- Checking for module 'libnghttp2'
+--   Package 'libnghttp2' not found
+-- Could NOT find NGHTTP2 (missing: NGHTTP2_INCLUDE_DIR NGHTTP2_LIBRARY)
+-- Could NOT find Libidn2 (missing: LIBIDN2_INCLUDE_DIR LIBIDN2_LIBRARY)
+-- Checking for module 'libpsl'
+--   Package 'libpsl' not found
+-- Could NOT find Libpsl (missing: LIBPSL_INCLUDE_DIR LIBPSL_LIBRARY)
+CMake Warning at build/release/third_party/chiaki-ng-build/third-party/curl-patched-source/CMakeLists.txt:1161 (message):
+  libpsl is enabled, but not found.
+
+
+-- Checking for module 'libssh2'
+--   Package 'libssh2' not found
+-- Could NOT find Libssh2 (missing: LIBSSH2_INCLUDE_DIR LIBSSH2_LIBRARY)
+-- Protocols: http https ws wss
+-- Features: alt-svc AsynchDNS HSTS HTTPS-proxy IPv6 Kerberos Largefile NTLM SPNEGO SSL SSPI threadsafe UnixSockets
+-- Enabled SSL backends: Schannel
+-- Steam shortcut disabled
+-- FFMPEG Decoder disabled
+-- Pi Decoder disabled
+-- Steamdeck native gyro and hatpics disabled
+-- Setsu disabled
+-- libchiaki (AGPL-3.0) wird verlinkt.
+-- ncnn gefunden — RIFE Vulkan Engine aktiv.
+-- FFmpeg gefunden — H.264/HEVC D3D11VA Hardware-Decoding aktiv.
+-- Configuring done (1259.3s)
+-- Generating done (2.0s)
+-- Build files have been written to: C:/Users/Oliver/Downloads/scamscaler/native/build/release
+
+[8/14] Kompiliere ScamScaler (Release x64)
+[113/132] Building C object third_party\chiaki-ng-build\lib\CMakeFiles\chiaki-lib.dir\src\remote\holepunch.c.obj
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\../utils.h(96): warning C4267: "Funktion": Konvertierung von "size_t" nach "int", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\../utils.h(59): warning C4100: "log": nicht referenzierter Parameter
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\stun.h(91): warning C4267: "Initialisierung": Konvertierung von "size_t" nach "int", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\stun.h(268): warning C4244: "=": Konvertierung von "int32_t" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\stun.h(315): warning C4244: "=": Konvertierung von "int32_t" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\stun.h(187): warning C4267: "Initialisierung": Konvertierung von "size_t" nach "int", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\stun.h(557): warning C4389: "!=": Konflikt zwischen "signed" und "unsigned"
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\stun.h(482): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(551): warning C4267: "Funktion": Konvertierung von "size_t" nach "int", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(657): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(742): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(745): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(827): warning C4244: "=": Konvertierung von "uint32_t" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1021): warning C4244: "Funktion": Konvertierung von "int" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1067): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(921): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1163): warning C4244: "Funktion": Konvertierung von "int" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1205): warning C4456: Deklaration von "err" blendet vorherige lokale Deklaration aus
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1118): note: Siehe Deklaration von "err"
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1356): warning C4267: "Funktion": Konvertierung von "size_t" nach "int", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1378): warning C4459: Deklaration von "user_profile_url" blendet globale Deklaration aus
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(106): note: Siehe Deklaration von "user_profile_url"
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1398): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1401): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1403): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1407): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1409): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1412): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1404): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1410): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1567): warning C4244: "=": Konvertierung von "uint32_t" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1604): warning C4244: "=": Konvertierung von "const int" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1653): warning C4267: "Funktion": Konvertierung von "size_t" nach "int", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1602): warning C4267: "Initialisierung": Konvertierung von "size_t" nach "const int", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1797): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(1827): warning C4244: "Funktion": Konvertierung von "int" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(2032): warning C4267: "Funktion": Konvertierung von "size_t" nach "int", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(2051): warning C4996: 'strdup': The POSIX name for this item is deprecated. Instead, use the ISO C and C++ conformant name: _strdup. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(2101): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(2440): warning C4456: Deklaration von "err" blendet vorherige lokale Deklaration aus
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(2362): note: Siehe Deklaration von "err"
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(2485): warning C4267: "Funktion": Konvertierung von "size_t" nach "int", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(2564): warning C4189: "mutex_err": Lokale Variable ist initialisiert aber nicht referenziert
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(2859): warning C4456: Deklaration von "tmp" blendet vorherige lokale Deklaration aus
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(2841): note: Siehe Deklaration von "tmp"
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(2868): warning C4244: "=": Konvertierung von "int32_t" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(2909): warning C4244: "=": Konvertierung von "int32_t" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(2972): warning C4244: "=": Konvertierung von "int32_t" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(2750): warning C4267: "Initialisierung": Konvertierung von "size_t" nach "uint16_t", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(3140): warning C4244: "Initialisierung": Konvertierung von "int" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(3250): warning C4267: "Funktion": Konvertierung von "size_t" nach "int", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(3370): warning C4267: "Funktion": Konvertierung von "size_t" nach "int", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(3712): warning C4100: "out_len": nicht referenzierter Parameter
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(3712): warning C4100: "out": nicht referenzierter Parameter
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(4239): warning C4267: "=": Konvertierung von "size_t" nach "socklen_t", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(4230): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(4864): warning C4996: 'sprintf': This function or variable may be unsafe. Consider using sprintf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5127): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5129): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5131): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5133): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5135): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5137): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5139): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5141): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5143): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5145): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5147): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5149): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5151): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5153): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5155): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5157): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5159): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5161): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5163): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5164): warning C4996: 'strcat': This function or variable may be unsafe. Consider using strcat_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5270): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5273): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5434): warning C4244: "Funktion": Konvertierung von "uint32_t" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5425): warning C4100: "timeout_ms": nicht referenzierter Parameter
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5502): warning C4244: "Funktion": Konvertierung von "uint32_t" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5494): warning C4100: "timeout_ms": nicht referenzierter Parameter
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5579): warning C4244: "=": Konvertierung von "int32_t" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5588): warning C4244: "=": Konvertierung von "int32_t" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5641): warning C4244: "=": Konvertierung von "int32_t" in "uint8_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5656): warning C4244: "=": Konvertierung von "unsigned long" in "uint8_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5745): warning C4244: "=": Konvertierung von "int32_t" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5753): warning C4244: "=": Konvertierung von "int32_t" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5728): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5737): warning C4996: 'strncpy': This function or variable may be unsafe. Consider using strncpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5814): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5817): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5820): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5823): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5973): warning C4267: "Initialisierung": Konvertierung von "size_t" nach "int", Datenverlust möglich
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(5943): warning C4100: "session": nicht referenzierter Parameter
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6074): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6095): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6103): warning C4244: "=": Konvertierung von "long" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6165): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6186): warning C4996: 'strcpy': This function or variable may be unsafe. Consider using strcpy_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6195): warning C4244: "=": Konvertierung von "long" in "uint16_t", möglicher Datenverlust
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6071): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6076): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6081): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6096): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6154): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6161): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6167): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6172): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(6187): warning C4996: 'strtok': This function or variable may be unsafe. Consider using strtok_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(4941) : warning C4701: Die möglicherweise nicht initialisierte lokale Variable "socks_count" wurde verwendet.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(4943) : warning C4701: Die möglicherweise nicht initialisierte lokale Variable "socks" wurde verwendet.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(4943) : warning C4703: Die möglicherweise nicht initialisierte lokale Zeigervariable "socks" wurde verwendet.
+C:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\src\remote\holepunch.c(4919) : warning C4701: Die möglicherweise nicht initialisierte lokale Variable "poll_ctx" wurde verwendet.
+[121/128] Building CXX object CMakeFiles\ScamScaler.dir\src\pipeline\RifeVulkanEngine.cpp.obj
+FAILED: [code=2] CMakeFiles/ScamScaler.dir/src/pipeline/RifeVulkanEngine.cpp.obj
+C:\PROGRA~2\MICROS~2\2022\BUILDT~1\VC\Tools\MSVC\1444~1.352\bin\Hostx64\x64\cl.exe  /nologo /TP -DCURL_STATICLIB -DNOMINMAX -DPB_C99_STATIC_ASSERT -DQT_CORE_LIB -DQT_GUI_LIB -DQT_MULTIMEDIA_LIB -DQT_NETWORK_LIB -DQT_NO_DEBUG -DQT_OPENGL_LIB -DQT_QMLINTEGRATION_LIB -DQT_QML_LIB -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DSCAMSCALER_GITHUB_REPO=\"Scamer2005/ScamScaler\" -DSCAMSCALER_HAS_CHIAKI=1 -DSCAMSCALER_HAS_FFMPEG=1 -DSCAMSCALER_HAS_NCNN=1 -DSCAMSCALER_HAS_VULKAN=1 -DSCAMSCALER_VERSION=\"1.0.0\" -DSCAMSCALER_VERSION_MAJOR=1 -DSCAMSCALER_VERSION_MINOR=0 -DSCAMSCALER_VERSION_PATCH=0 -DUNICODE -DWIN32 -DWIN64 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -D_UNICODE -D_WIN64 -IC:\Users\Oliver\Downloads\scamscaler\native\build\release\ScamScaler_autogen\include -IC:\Users\Oliver\Downloads\scamscaler\native -IC:\Users\Oliver\Downloads\scamscaler\native\src -IC:\Users\Oliver\Downloads\scamscaler\native\build\release\third_party\chiaki-ng-build\lib\include -IC:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\lib\include -IC:\Users\Oliver\Downloads\scamscaler\native\build\release\third_party\chiaki-ng-build\third-party\curl-patched-source\include -IC:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\third-party\nanopb -IC:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\third-party\jerasure\include -IC:\Users\Oliver\Downloads\scamscaler\native\third_party\chiaki-ng\third-party\gf-complete\include -external:IC:\Qt\6.12.1\msvc2022_64\include\QtQml -external:IC:\Qt\6.12.1\msvc2022_64\include -external:IC:\Qt\6.12.1\msvc2022_64\include\QtCore -external:IC:\Qt\6.12.1\msvc2022_64\mkspecs\win32-msvc -external:IC:\Qt\6.12.1\msvc2022_64\include\QtQmlIntegration -external:IC:\Qt\6.12.1\msvc2022_64\include\QtNetwork -external:IC:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\x64-windows\include -external:IC:\Qt\6.12.1\msvc2022_64\include\QtGui -external:IC:\Qt\6.12.1\msvc2022_64\include\QtQuick -external:IC:\Qt\6.12.1\msvc2022_64\include\QtOpenGL -external:IC:\Qt\6.12.1\msvc2022_64\include\QtQuickControls2 -external:IC:\Qt\6.12.1\msvc2022_64\include\QtMultimedia -external:IC:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\x64-windows\include\json-c -external:IC:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\x64-windows\include\ncnn -external:W0 /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MD /utf-8 /W4 /permissive- /EHsc -Zc:__cplusplus -permissive- -utf-8 -openmp /showIncludes /FoCMakeFiles\ScamScaler.dir\src\pipeline\RifeVulkanEngine.cpp.obj /FdCMakeFiles\ScamScaler.dir\ /FS -c C:\Users\Oliver\Downloads\scamscaler\native\src\pipeline\RifeVulkanEngine.cpp
+C:\Users\Oliver\Downloads\scamscaler\native\src\pipeline\RifeVulkanEngine.cpp(168): error C2039: "set_vulkan_compute" ist kein Member von "ncnn::Extractor".
+C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\x64-windows\include\ncnn\net.h(170): note: Siehe Deklaration von "ncnn::Extractor"
+[127/128] Building CXX object CMakeFiles\ScamScaler.dir\build\release\.rcc\qmlcache\ScamScaler_qml_Main_qml.cpp.obj
+C:\Qt\6.12.1\msvc2022_64\include\QtCore\qmetatype.h(514) : warning C4702: Unerreichbarer Code
+C:\Qt\6.12.1\msvc2022_64\include\QtCore\qvariant.h(792) : warning C4702: Unerreichbarer Code
+C:\Qt\6.12.1\msvc2022_64\include\QtCore\qvariant.h(797) : warning C4702: Unerreichbarer Code
+ninja: build stopped: subcommand failed.
+
+FEHLER: Kompilierung fehlgeschlagen.

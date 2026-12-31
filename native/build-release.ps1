@@ -380,6 +380,13 @@ if ($Clean) {
     if (Test-Path $DeployDir) { Remove-Item $DeployDir -Recurse -Force }
 }
 
+# Auto-patch upstream chiaki-ng C99 VLAs for MSVC if cloned locally
+$chiakiPatchScript = Join-Path $Root "scripts\patch-chiaki-msvc.ps1"
+$chiakiSrcDir = Join-Path $Root "third_party\chiaki-ng\lib\src"
+if ((Test-Path $chiakiPatchScript) -and (Test-Path $chiakiSrcDir)) {
+    & $chiakiPatchScript -ChiakiDir (Join-Path $Root "third_party\chiaki-ng")
+}
+
 # 7. CMake Configure
 Write-Step 7 14 "Konfiguriere x64 Release Build mit CMake + Ninja"
 New-Item -ItemType Directory -Force -Path $BuildDir, $DistDir | Out-Null
@@ -393,7 +400,18 @@ $cmakeArgs = @(
 )
 if ($UseVcpkg -and $env:VCPKG_ROOT -and (Test-Path (Join-Path $env:VCPKG_ROOT "scripts\buildsystems\vcpkg.cmake"))) {
     $vcpkgManifest = Join-Path $Root "vcpkg.json"
+    $vcpkgExe = Join-Path $env:VCPKG_ROOT "vcpkg.exe"
     $hasBaseline = (Test-Path $vcpkgManifest) -and ((Get-Content $vcpkgManifest -Raw) -match '"builtin-baseline"')
+    if (-not $hasBaseline -and (Test-Path $vcpkgExe)) {
+        Write-Host "Ergänze fehlende builtin-baseline in vcpkg.json automatisch..." -ForegroundColor Cyan
+        Push-Location $Root
+        try {
+            & $vcpkgExe x-update-baseline --add-initial-baseline
+        } finally {
+            Pop-Location
+        }
+        $hasBaseline = (Test-Path $vcpkgManifest) -and ((Get-Content $vcpkgManifest -Raw) -match '"builtin-baseline"')
+    }
     if ($hasBaseline) {
         $cmakeArgs += "-DCMAKE_TOOLCHAIN_FILE=$(Join-Path $env:VCPKG_ROOT 'scripts\buildsystems\vcpkg.cmake')"
     } else {
@@ -429,9 +447,22 @@ Copy-Item (Join-Path $Root "THIRD_PARTY_NOTICES.md") -Destination $DeployDir -Fo
 Copy-Item (Join-Path $Root "LICENSE_AND_COMPLIANCE.md") -Destination $DeployDir -Force
 Copy-Item (Join-Path $Root "shaders\*") -Destination (Join-Path $DeployDir "shaders") -Recurse -Force
 
-# Copy optional vcpkg / third-party runtime DLLs placed next to binary (never .pdb/.lib)
+# Copy optional RIFE model weights (downloaded by scripts/fetch-third-party.ps1)
+$modelsSrc = Join-Path $Root "resources\models"
+if (Test-Path $modelsSrc) {
+    Copy-Item $modelsSrc -Destination (Join-Path $DeployDir "models") -Recurse -Force
+    Write-Host "OK: Optionale KI-Modelle aus resources\models kopiert." -ForegroundColor Green
+}
+
+# Copy optional vcpkg / third-party runtime DLLs placed next to binary or in vcpkg_installed (never .pdb/.lib)
 Get-ChildItem (Join-Path $BuildDir "bin") -Filter "*.dll" -ErrorAction SilentlyContinue |
     ForEach-Object { Copy-Item $_.FullName -Destination $DeployDir -Force }
+$vcpkgBin = Join-Path $BuildDir "vcpkg_installed\x64-windows\bin"
+if (Test-Path $vcpkgBin) {
+    Get-ChildItem $vcpkgBin -Filter "*.dll" -ErrorAction SilentlyContinue |
+        ForEach-Object { Copy-Item $_.FullName -Destination $DeployDir -Force }
+    Write-Host "OK: Runtime-DLLs (FFmpeg/ncnn/Abhängigkeiten) aus vcpkg_installed kopiert." -ForegroundColor Green
+}
 
 # 11. windeployqt
 Write-Step 11 14 "Deploye Qt-6-Bibliotheken, Plugins und QML-Module (windeployqt)"

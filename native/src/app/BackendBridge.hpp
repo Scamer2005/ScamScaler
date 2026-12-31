@@ -5,10 +5,15 @@
 #include <QByteArray>
 #include <QNetworkAccessManager>
 #include <QMediaDevices>
+#include <QImage>
+#include <functional>
+#include <mutex>
 #include "gpu/GpuCapabilities.hpp"
 #include "updater/GitHubUpdater.hpp"
 #include "pipeline/ColorGradingMath.hpp"
+#include "pipeline/FfmpegVideoDecoder.hpp"
 #include "input/KmTranslator.hpp"
+#include "input/Ps5InputMapper.hpp"
 #include "sources/ChiakiRemotePlaySource.hpp"
 
 namespace scamscaler::app {
@@ -65,8 +70,10 @@ class BackendBridge : public QObject {
     Q_PROPERTY(double acceleration READ acceleration WRITE setAcceleration NOTIFY inputChanged)
     Q_PROPERTY(bool invertY READ invertY WRITE setInvertY NOTIFY inputChanged)
 
-    // PS5 Remote Play (chiaki-ng)
+    // PS5 Remote Play (chiaki-ng) & optional engine availability
     Q_PROPERTY(bool ps5ModuleReady READ ps5ModuleReady CONSTANT)
+    Q_PROPERTY(bool ffmpegModuleReady READ ffmpegModuleReady CONSTANT)
+    Q_PROPERTY(bool rifeModuleReady READ rifeModuleReady CONSTANT)
     Q_PROPERTY(QString ps5Host READ ps5Host WRITE setPs5Host NOTIFY ps5Changed)
     Q_PROPERTY(QString ps5AccountId READ ps5AccountId WRITE setPs5AccountId NOTIFY ps5Changed)
     Q_PROPERTY(bool ps5Paired READ ps5Paired NOTIFY ps5Changed)
@@ -78,6 +85,7 @@ class BackendBridge : public QObject {
 
 public:
     explicit BackendBridge(QObject* parent = nullptr);
+    ~BackendBridge() override;
 
     QString language() const { return language_; }
     QString appVersion() const;
@@ -128,11 +136,17 @@ public:
     bool invertY() const { return kmCfg_.invertY; }
 
     bool ps5ModuleReady() const;
+    bool ffmpegModuleReady() const;
+    bool rifeModuleReady() const;
     QString ps5Host() const { return ps5Host_; }
     QString ps5AccountId() const { return ps5AccountId_; }
     bool ps5Paired() const { return ps5RegistKeyHex_.size() == 32 && ps5MorningHex_.size() == 32; }
     bool ps5Connected() const { return ps5_.isConnected(); }
     QString ps5Status() const { return ps5Status_; }
+
+    const input::MouseTranslationConfig& currentMouseConfig() const { return kmCfg_; }
+    void setPs5FrameCallback(std::function<void(QImage)> cb);
+    bool sendPs5ControllerState(const input::Ps5ControllerState& state);
 
     QString updateStatus() const { return updateStatus_; }
 
@@ -240,6 +254,9 @@ private:
     input::MouseTranslationConfig kmCfg_{};
 
     sources::ChiakiRemotePlaySource ps5_;
+    pipeline::FfmpegVideoDecoder ps5Decoder_;
+    std::mutex ps5FrameCbMutex_;
+    std::function<void(QImage)> ps5FrameCb_;
     QString ps5Host_;
     QString ps5AccountId_;
     QString ps5RegistKeyHex_;

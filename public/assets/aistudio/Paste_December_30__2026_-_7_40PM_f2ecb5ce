@@ -1,0 +1,469 @@
+[7/14] Konfiguriere x64 Release Build mit CMake + Ninja
+ErgÃ¤nze fehlende builtin-baseline in vcpkg.json automatisch...
+updated registry 'https://github.com/microsoft/vcpkg': baseline '' -> '2286dbe05feeedd2b5b9961eaec3479548343dc2'
+-- Running vcpkg install
+C:\Users\Oliver\AppData\Local\vcpkg\registries\git-trees\df744c49206048a972381bdd894dce31049e2626\vcpkg.json: warning: $.license (an SPDX license expression): Unknown license identifier 'HPND-Kevlin-Henney'. Known values are listed at https://spdx.org/licenses/
+  on expression: Apache-2.0 AND MIT AND HPND-Kevlin-Henney
+                                        ^
+Fetching registry information from https://github.com/microsoft/vcpkg (HEAD)...
+Detecting compiler hash for triplet x64-windows...
+Compiler found: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+The following packages are already installed:
+  * abseil:x64-windows@20260817.0 -- git+https://github.com/microsoft/vcpkg@ffa24bddc274f950e2484dbf4f55a5fd8def7cbd
+  * ffmpeg-bin2c:x64-windows@9.1 -- git+https://github.com/microsoft/vcpkg@9b7b119baebf760cdbc7527abe1874b7d6287249
+    ncnn:x64-windows@20261020 -- git+https://github.com/microsoft/vcpkg@95604eb2132bf0555622b2287989e268a8fe6876
+    nlohmann-json:x64-windows@3.12.0#2 -- git+https://github.com/microsoft/vcpkg@ac3b8821cf486e45dd543bef2a4ba1d1ba230258
+    openssl:x64-windows@3.5.10 -- git+https://github.com/microsoft/vcpkg@baf50c875c8bbf5c1f5481e80d85f1b4eaa72f89
+    opus:x64-windows@1.6.1 -- git+https://github.com/microsoft/vcpkg@63d615e768adfa3b03dc58d1f1fe3712b90de5f6
+    protobuf:x64-windows@7.37.1 -- git+https://github.com/microsoft/vcpkg@d10b86e31443ff2fd8db07f588f9de9c572e6380
+  * utf8-range:x64-windows@7.36.2 -- git+https://github.com/microsoft/vcpkg@013aa7288c8f00b6561ace1a01b39c8da5686185
+  * vcpkg-cmake:x64-windows@2026-12-15 -- git+https://github.com/microsoft/vcpkg@fa4d1613807ec1e2af70fbee3046aa0b6f2813f9
+  * vcpkg-cmake-config:x64-windows@2026-07-21 -- git+https://github.com/microsoft/vcpkg@51befcb03097f8d19c1c59f9ec3625e69d85322a
+  * vcpkg-cmake-get-vars:x64-windows@2026-12-18 -- git+https://github.com/microsoft/vcpkg@e18081f6ca4ab9745043347eafab0bdd2cc2e4a4
+  * vcpkg-tool-meson:x64-windows@1.12.1#2 -- git+https://github.com/microsoft/vcpkg@78475c1c9137887a9451f8bb9d953c35a18df2e7
+    vulkan-headers:x64-windows@1.4.363.0 -- git+https://github.com/microsoft/vcpkg@0785e12434536ed69000cf9b16efaaf0e036a0a0
+    vulkan-loader:x64-windows@1.4.363.0#1 -- git+https://github.com/microsoft/vcpkg@df744c49206048a972381bdd894dce31049e2626
+The following packages will be rebuilt:
+    ffmpeg[avcodec,avdevice,avfilter,avformat,core,swresample,swscale]:x64-windows@9.1#4 -- git+https://github.com/microsoft/vcpkg@c277b9b01b1e542511b4e2010573dc2fb2519bcb
+  * pkgconf:x64-windows@3.0.12 -- git+https://github.com/microsoft/vcpkg@cb0d30c96381fb02a15bb69c53543e75f4cafa20
+  * vcpkg-pkgconfig-get-modules:x64-windows@2024-04-03 -- git+https://github.com/microsoft/vcpkg@6845369c8cb7d3c318e8e3ae92fd2b7570a756ca
+The following packages will be built and installed:
+    json-c:x64-windows@0.19-20260627#1 -- git+https://github.com/microsoft/vcpkg@25deea1a1a70dd1ede2798be21060e5dddd08347
+    libevent[core,thread]:x64-windows@2.1.12+20230128#2 -- git+https://github.com/microsoft/vcpkg@d5b42cade60e708e96198844e0a2685f5c3eddaa
+    miniupnpc:x64-windows@2.3.4 -- git+https://github.com/microsoft/vcpkg@a81a121db9daecbcd37fe461081795366f96927e
+Additional packages (*) will be modified to complete this operation.
+Restored 0 package(s) from C:\Users\Oliver\AppData\Local\vcpkg\archives in 476 us. Use --debug to see more details.
+Removing 1/9 ffmpeg:x64-windows
+Elapsed time to handle ffmpeg:x64-windows: 246 ms
+Removing 2/9 vcpkg-pkgconfig-get-modules:x64-windows
+Elapsed time to handle vcpkg-pkgconfig-get-modules:x64-windows: 12.7 ms
+Removing 3/9 pkgconf:x64-windows
+Elapsed time to handle pkgconf:x64-windows: 32.4 ms
+Installing 4/9 pkgconf:x64-windows@3.0.12...
+Building pkgconf:x64-windows@3.0.12...
+C:\Users\Oliver\AppData\Local\vcpkg\registries\git-trees\cb0d30c96381fb02a15bb69c53543e75f4cafa20: info: installing from git registry git+https://github.com/microsoft/vcpkg@cb0d30c96381fb02a15bb69c53543e75f4cafa20
+-- Found Python version '3.12.7 at C:/Users/Oliver/AppData/Local/vcpkg/downloads/tools/python/python-3.12.7-x64-1/python.exe'
+-- Using meson: C:/Users/Oliver/AppData/Local/vcpkg/downloads/tools/meson-1.12.1-673773/meson.py
+Downloading https://github.com/pkgconf/pkgconf/archive/pkgconf-3.0.12.tar.gz -> pkgconf-pkgconf-pkgconf-3.0.12.tar.gz
+Successfully downloaded pkgconf-pkgconf-pkgconf-3.0.12.tar.gz
+-- Extracting source C:/Users/Oliver/AppData/Local/vcpkg/downloads/pkgconf-pkgconf-pkgconf-3.0.12.tar.gz
+-- Using source at C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/blds/pkgconf/src/onf-3.0.12-bacb561497.clean
+-- Configuring x64-windows-dbg
+-- Getting CMake variables for x64-windows
+-- Loading CMake variables from C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/blds/pkgconf/cmake-get-vars_C_CXX-x64-windows.cmake.log
+-- Configuring x64-windows-dbg done
+-- Configuring x64-windows-rel
+-- Configuring x64-windows-rel done
+-- Package x64-windows-dbg
+-- Package x64-windows-rel
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/pkgconf_x64-windows/lib/pkgconfig/libpkgconf.pc
+-- Using cached msys2-mingw-w64-x86_64-pkgconf-1~2.4.3-1-any.pkg.tar.zst
+-- Using cached msys2-msys2-runtime-3.6.2-2-x86_64.pkg.tar.zst
+-- Using msys root at C:/Users/Oliver/AppData/Local/vcpkg/downloads/tools/msys2/9272adbcaf19caef
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/pkgconf_x64-windows/debug/lib/pkgconfig/libpkgconf.pc
+-- Performing post-build validation
+Starting submission of pkgconf:x64-windows@3.0.12 to 1 binary cache(s) in the background
+Elapsed time to handle pkgconf:x64-windows: 41 s
+pkgconf:x64-windows package ABI: 18001bc98d6d60d320e932f45e66796d251e1cb6e1556cd5d5470eb5d14aa39d
+Installing 5/9 vcpkg-pkgconfig-get-modules:x64-windows@2024-04-03...
+Building vcpkg-pkgconfig-get-modules:x64-windows@2024-04-03...
+C:\Users\Oliver\AppData\Local\vcpkg\registries\git-trees\6845369c8cb7d3c318e8e3ae92fd2b7570a756ca: info: installing from git registry git+https://github.com/microsoft/vcpkg@6845369c8cb7d3c318e8e3ae92fd2b7570a756ca
+-- Installing: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/vcpkg-pkgconfig-get-modules_x64-windows/share/vcpkg-pkgconfig-get-modules/copyright
+-- Performing post-build validation
+Starting submission of vcpkg-pkgconfig-get-modules:x64-windows@2024-04-03 to 1 binary cache(s) in the background
+Elapsed time to handle vcpkg-pkgconfig-get-modules:x64-windows: 364 ms
+vcpkg-pkgconfig-get-modules:x64-windows package ABI: 560d93f540a5cfd5dc519ef5eea7ee7dcc1e999729078595a34e1aee35ef926d
+Completed submission of pkgconf:x64-windows@3.0.12 to 1 binary cache(s) in 230 ms
+Installing 6/9 ffmpeg[avcodec,avdevice,avfilter,avformat,core,swresample,swscale]:x64-windows@9.1#4...
+Building ffmpeg[avcodec,avdevice,avfilter,avformat,core,swresample,swscale]:x64-windows@9.1#4...
+C:\Users\Oliver\AppData\Local\vcpkg\registries\git-trees\c277b9b01b1e542511b4e2010573dc2fb2519bcb: info: installing from git registry git+https://github.com/microsoft/vcpkg@c277b9b01b1e542511b4e2010573dc2fb2519bcb
+-- Using cached ffmpeg-ffmpeg-n9.1.tar.gz
+-- Extracting source C:/Users/Oliver/AppData/Local/vcpkg/downloads/ffmpeg-ffmpeg-n9.1.tar.gz
+-- Applying patch 0003-fix-windowsinclude.patch
+-- Applying patch 0004-dependencies.patch
+-- Applying patch 0005-fix-nasm.patch
+-- Applying patch 0007-fix-lib-naming.patch
+-- Applying patch 0013-define-WINVER.patch
+-- Applying patch 0024-fix-osx-host-c11.patch
+-- Applying patch 0040-ffmpeg-add-av_stream_get_first_dts-for-chromium.patch
+-- Applying patch 0045-use-prebuilt-bin2c.patch
+-- Applying patch 0046-fix-msvc-detection.patch
+-- Applying patch 0049-fix-twolame-pkgconfig.patch
+-- Applying patch 0050-fix-test-ld-absolute-lib-paths.patch
+-- Applying patch 0051-fix-msvc-undef-flags.patch
+-- Using source at C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/blds/ffmpeg/src/n9.1-6f71231c76.clean
+-- Getting CMake variables for x64-windows
+-- Loading CMake variables from C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/blds/ffmpeg/cmake-get-vars_C_CXX-x64-windows.cmake.log
+-- Using cached msys2-automake-wrapper-20240607-1-any.pkg.tar.zst
+-- Using cached msys2-bash-5.2.037-2-x86_64.pkg.tar.zst
+-- Using cached msys2-coreutils-8.32-5-x86_64.pkg.tar.zst
+-- Using cached msys2-file-5.46-2-x86_64.pkg.tar.zst
+-- Using cached msys2-gawk-5.3.2-1-x86_64.pkg.tar.zst
+-- Using cached msys2-grep-1~3.0-7-x86_64.pkg.tar.zst
+-- Using cached msys2-gzip-1.14-1-x86_64.pkg.tar.zst
+-- Using cached msys2-diffutils-3.12-1-x86_64.pkg.tar.zst
+-- Using cached msys2-make-4.4.1-2-x86_64.pkg.tar.zst
+-- Using cached msys2-pkgconf-2.4.3-1-x86_64.pkg.tar.zst
+-- Using cached msys2-sed-4.9-1-x86_64.pkg.tar.zst
+-- Using cached msys2-msys2-runtime-3.6.2-2-x86_64.pkg.tar.zst
+-- Using cached msys2-automake1.16-1.16.5-1-any.pkg.tar.zst
+-- Using cached msys2-automake1.17-1.17-1-any.pkg.tar.zst
+-- Using cached msys2-libiconv-1.18-1-x86_64.pkg.tar.zst
+-- Using cached msys2-libintl-0.22.5-1-x86_64.pkg.tar.zst
+-- Using cached msys2-gmp-6.3.0-1-x86_64.pkg.tar.zst
+-- Using cached msys2-gcc-libs-13.3.0-1-x86_64.pkg.tar.zst
+-- Using cached msys2-libbz2-1.0.8-4-x86_64.pkg.tar.zst
+-- Using cached msys2-liblzma-5.8.1-1-x86_64.pkg.tar.zst
+-- Using cached msys2-libzstd-1.5.7-1-x86_64.pkg.tar.zst
+-- Using cached msys2-zlib-1.3.1-1-x86_64.pkg.tar.zst
+-- Using cached msys2-libreadline-8.2.013-1-x86_64.pkg.tar.zst
+-- Using cached msys2-mpfr-4.2.2-1-x86_64.pkg.tar.zst
+-- Using cached msys2-libpcre-8.45-5-x86_64.pkg.tar.zst
+-- Using cached msys2-perl-5.38.4-2-x86_64.pkg.tar.zst
+-- Using cached msys2-ncurses-6.5.20240831-2-x86_64.pkg.tar.zst
+-- Using cached msys2-libxcrypt-4.4.38-1-x86_64.pkg.tar.zst
+-- Using msys root at C:/Users/Oliver/AppData/Local/vcpkg/downloads/tools/msys2/98bfa283738806cc
+-- Using cached msys2-mingw-w64-x86_64-pkgconf-1~2.4.3-1-any.pkg.tar.zst
+-- Using cached msys2-msys2-runtime-3.6.2-2-x86_64.pkg.tar.zst
+-- Using msys root at C:/Users/Oliver/AppData/Local/vcpkg/downloads/tools/msys2/9272adbcaf19caef
+-- Building Options: --toolchain=msvc --enable-pic --disable-doc --enable-runtime-cpudetect --disable-autodetect --target-os=win32 --enable-w32threads --enable-d3d11va --enable-d3d12va --enable-dxva2 --enable-mediafoundation --cc=cl.exe --host-cc=cl.exe --cxx=cl.exe --windres=rc.exe --ld=link.exe --ar='ar-lib lib.exe' --ranlib=: --disable-ffmpeg --disable-ffplay --disable-ffprobe --enable-avcodec --enable-avdevice --enable-avformat --enable-avfilter --enable-swresample --enable-swscale --disable-alsa --disable-amf --disable-libaom --disable-libass --disable-avisynth --disable-bzlib --disable-libdav1d --disable-libsvtav1 --disable-libfdk-aac --disable-libfontconfig --disable-libharfbuzz --disable-libfreetype --disable-libfribidi --disable-iconv --disable-libilbc --disable-lzma --disable-libmp3lame --disable-libmodplug --disable-cuda --disable-nvenc --disable-nvdec  --disable-cuvid --disable-ffnvcodec --disable-opencl --disable-libopenh264 --disable-libopenjpeg --disable-libopenmpt --disable-network --disable-openssl --disable-schannel --disable-securetransport --disable-libopus --disable-sdl2 --disable-libsnappy --disable-libsoxr --disable-libspeex --disable-libssh --disable-libtensorflow --disable-libtesseract --disable-libtheora --disable-libtwolame --disable-libvorbis --disable-libvpx --disable-vulkan --disable-libwebp --disable-libx264 --disable-libx265 --disable-libxml2 --disable-zlib --disable-libsrt --disable-libvpl --disable-vaapi --disable-libzmq --disable-librubberband --disable-libdvdnav --disable-libdvdread --enable-cross-compile --disable-static --enable-shared --extra-cflags=-DHAVE_UNISTD_H=0 --pkg-config="C:/Users/Oliver/AppData/Local/vcpkg/downloads/tools/msys2/9272adbcaf19caef/mingw64/bin/pkg-config.exe"
+-- Building Release Options: --enable-optimizations --extra-cflags=-MD --extra-ldflags=-libpath:"C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/x64-windows/lib"
+-- Building ffmpeg for Release
+-- Building Debug Options: --disable-optimizations --enable-debug --extra-cflags=-MDd --extra-ldflags=-libpath:"C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/x64-windows/debug/lib"
+-- Building ffmpeg for Debug
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\debug\lib\avcodec.lib
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\debug\lib\avdevice.lib
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\debug\lib\avfilter.lib
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\debug\lib\avformat.lib
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\debug\lib\avutil.lib
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\debug\lib\swresample.lib
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\debug\lib\swscale.lib
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\lib\avcodec.lib
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\lib\avdevice.lib
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\lib\avfilter.lib
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\lib\avformat.lib
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\lib\avutil.lib
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\lib\swresample.lib
+-- Generating C:\Users\Oliver\Downloads\scamscaler\native\build\release\vcpkg_installed\vcpkg\pkgs\ffmpeg_x64-windows\lib\swscale.lib
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/lib/pkgconfig/libavcodec.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/lib/pkgconfig/libavdevice.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/lib/pkgconfig/libavfilter.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/lib/pkgconfig/libavformat.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/lib/pkgconfig/libavutil.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/lib/pkgconfig/libswresample.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/lib/pkgconfig/libswscale.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/debug/lib/pkgconfig/libavcodec.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/debug/lib/pkgconfig/libavdevice.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/debug/lib/pkgconfig/libavfilter.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/debug/lib/pkgconfig/libavformat.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/debug/lib/pkgconfig/libavutil.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/debug/lib/pkgconfig/libswresample.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/debug/lib/pkgconfig/libswscale.pc
+-- Dependencies (release):
+-- Dependencies (debug):
+-- Installing: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/ffmpeg_x64-windows/share/ffmpeg/usage
+-- Performing post-build validation
+Starting submission of ffmpeg[avcodec,avdevice,avfilter,avformat,core,swresample,swscale]:x64-windows@9.1#4 to 1 binary cache(s) in the background
+Elapsed time to handle ffmpeg:x64-windows: 22 min
+ffmpeg:x64-windows package ABI: e9d6df11ca37b48f64346a93849793110b701736e72aa5822d794ac337aa9a1d
+Completed submission of vcpkg-pkgconfig-get-modules:x64-windows@2024-04-03 to 1 binary cache(s) in 88.7 ms
+Installing 7/9 json-c:x64-windows@0.19-20260627#1...
+Building json-c:x64-windows@0.19-20260627#1...
+C:\Users\Oliver\AppData\Local\vcpkg\registries\git-trees\25deea1a1a70dd1ede2798be21060e5dddd08347: info: installing from git registry git+https://github.com/microsoft/vcpkg@25deea1a1a70dd1ede2798be21060e5dddd08347
+Downloading https://github.com/json-c/json-c/archive/json-c-0.19-20260627.tar.gz -> json-c-json-c-json-c-0.19-20260627.tar.gz
+Successfully downloaded json-c-json-c-json-c-0.19-20260627.tar.gz
+-- Extracting source C:/Users/Oliver/AppData/Local/vcpkg/downloads/json-c-json-c-json-c-0.19-20260627.tar.gz
+-- Applying patch json_object_put-leak.patch
+-- Using source at C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/blds/json-c/src/9-20260627-5bea6345d8.clean
+-- Configuring x64-windows
+-- Building x64-windows-dbg
+-- Building x64-windows-rel
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/json-c_x64-windows/lib/pkgconfig/json-c.pc
+-- Using cached msys2-mingw-w64-x86_64-pkgconf-1~2.4.3-1-any.pkg.tar.zst
+-- Using cached msys2-msys2-runtime-3.6.2-2-x86_64.pkg.tar.zst
+-- Using msys root at C:/Users/Oliver/AppData/Local/vcpkg/downloads/tools/msys2/9272adbcaf19caef
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/json-c_x64-windows/debug/lib/pkgconfig/json-c.pc
+-- Installing: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/json-c_x64-windows/share/json-c/copyright
+-- Performing post-build validation
+Starting submission of json-c:x64-windows@0.19-20260627#1 to 1 binary cache(s) in the background
+Elapsed time to handle json-c:x64-windows: 48 s
+json-c:x64-windows package ABI: d452311ac0beaf998fc1002beee0ffc8601cee1db5c2dea36dd806986e6cbd4c
+Completed submission of ffmpeg[avcodec,avdevice,avfilter,avformat,core,swresample,swscale]:x64-windows@9.1#4 to 1 binary cache(s) in 7.4 s
+Installing 8/9 libevent[core,thread]:x64-windows@2.1.12+20230128#2...
+Building libevent[core,thread]:x64-windows@2.1.12+20230128#2...
+C:\Users\Oliver\AppData\Local\vcpkg\registries\git-trees\d5b42cade60e708e96198844e0a2685f5c3eddaa: info: installing from git registry git+https://github.com/microsoft/vcpkg@d5b42cade60e708e96198844e0a2685f5c3eddaa
+Downloading https://github.com/libevent/libevent/archive/4d85d28acdbb83bb60e500e9345bab757b64d6d1.tar.gz -> libevent-libevent-4d85d28acdbb83bb60e500e9345bab757b64d6d1.tar.gz
+Successfully downloaded libevent-libevent-4d85d28acdbb83bb60e500e9345bab757b64d6d1.tar.gz
+-- Extracting source C:/Users/Oliver/AppData/Local/vcpkg/downloads/libevent-libevent-4d85d28acdbb83bb60e500e9345bab757b64d6d1.tar.gz
+-- Applying patch fix-uwp.patch
+-- Applying patch fix-file_path.patch
+-- Applying patch fix-LibeventConfig_cmake_in_path.patch
+-- Applying patch fix-usage.patch
+-- Using source at C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/blds/libevent/src/757b64d6d1-bfa17b9727.clean
+-- Configuring x64-windows
+-- Building x64-windows-dbg
+-- Building x64-windows-rel
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/libevent_x64-windows/lib/pkgconfig/libevent.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/libevent_x64-windows/lib/pkgconfig/libevent_core.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/libevent_x64-windows/lib/pkgconfig/libevent_extra.pc
+-- Using cached msys2-mingw-w64-x86_64-pkgconf-1~2.4.3-1-any.pkg.tar.zst
+-- Using cached msys2-msys2-runtime-3.6.2-2-x86_64.pkg.tar.zst
+-- Using msys root at C:/Users/Oliver/AppData/Local/vcpkg/downloads/tools/msys2/9272adbcaf19caef
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/libevent_x64-windows/debug/lib/pkgconfig/libevent.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/libevent_x64-windows/debug/lib/pkgconfig/libevent_core.pc
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/libevent_x64-windows/debug/lib/pkgconfig/libevent_extra.pc
+-- Installing: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/libevent_x64-windows/share/libevent/copyright
+-- Performing post-build validation
+Starting submission of libevent[core,thread]:x64-windows@2.1.12+20230128#2 to 1 binary cache(s) in the background
+Elapsed time to handle libevent:x64-windows: 1.9 min
+libevent:x64-windows package ABI: 1b895cee2e4bdebbd941e8625e13309372b10c65b690a68bdb59cf6f943aced0
+Completed submission of json-c:x64-windows@0.19-20260627#1 to 1 binary cache(s) in 184 ms
+Installing 9/9 miniupnpc:x64-windows@2.3.4...
+Building miniupnpc:x64-windows@2.3.4...
+C:\Users\Oliver\AppData\Local\vcpkg\registries\git-trees\a81a121db9daecbcd37fe461081795366f96927e: info: installing from git registry git+https://github.com/microsoft/vcpkg@a81a121db9daecbcd37fe461081795366f96927e
+Downloading https://github.com/miniupnp/miniupnp/archive/miniupnpc_2_3_4.tar.gz -> miniupnp-miniupnp-miniupnpc_2_3_4.tar.gz
+Successfully downloaded miniupnp-miniupnp-miniupnpc_2_3_4.tar.gz
+-- Extracting source C:/Users/Oliver/AppData/Local/vcpkg/downloads/miniupnp-miniupnp-miniupnpc_2_3_4.tar.gz
+-- Using source at C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/blds/miniupnpc/src/pnpc_2_3_4-bea2331584.clean
+-- Configuring x64-windows
+-- Building x64-windows-dbg
+-- Building x64-windows-rel
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/miniupnpc_x64-windows/lib/pkgconfig/miniupnpc.pc
+-- Using cached msys2-mingw-w64-x86_64-pkgconf-1~2.4.3-1-any.pkg.tar.zst
+-- Using cached msys2-msys2-runtime-3.6.2-2-x86_64.pkg.tar.zst
+-- Using msys root at C:/Users/Oliver/AppData/Local/vcpkg/downloads/tools/msys2/9272adbcaf19caef
+-- Fixing pkgconfig file: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/miniupnpc_x64-windows/debug/lib/pkgconfig/miniupnpc.pc
+-- Installing: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/vcpkg/pkgs/miniupnpc_x64-windows/share/miniupnpc/copyright
+-- Performing post-build validation
+Starting submission of miniupnpc:x64-windows@2.3.4 to 1 binary cache(s) in the background
+Elapsed time to handle miniupnpc:x64-windows: 7.6 s
+miniupnpc:x64-windows package ABI: 7f2da02bf0f9e65de6f9946e38cd9bdcb2e61aed8d3faed6344acfcb116f32d1
+Installed contents are licensed to you by owners. Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Some packages did not declare an SPDX license. Check the `copyright` file for each package for more information about their licensing.
+Packages installed in this vcpkg installation declare the following licenses:
+BSD-3-Clause
+MIT
+ffmpeg provides CMake integration:
+
+  find_package(FFMPEG REQUIRED)
+  target_include_directories(main PRIVATE ${FFMPEG_INCLUDE_DIRS})
+  target_link_directories(main PRIVATE ${FFMPEG_LIBRARY_DIRS})
+  target_link_libraries(main PRIVATE ${FFMPEG_LIBRARIES})
+
+ffmpeg provides pkg-config modules:
+
+  # FFmpeg codec library
+  libavcodec
+
+  # FFmpeg device handling library
+  libavdevice
+
+  # FFmpeg audio/video filtering library
+  libavfilter
+
+  # FFmpeg container format library
+  libavformat
+
+  # FFmpeg utility library
+  libavutil
+
+  # FFmpeg audio resampling library
+  libswresample
+
+  # FFmpeg image rescaling library
+  libswscale
+
+json-c provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(json-c CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE json-c::json-c)
+
+json-c provides pkg-config modules:
+
+  # A JSON implementation in C
+  json-c
+
+libevent provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(Libevent CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE libevent::core libevent::extra)
+
+libevent provides pkg-config modules:
+
+  # libevent is an asynchronous notification event loop library
+  libevent
+
+  # libevent_core
+  libevent_core
+
+  # libevent_extra
+  libevent_extra
+
+miniupnpc provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(miniupnpc CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE miniupnpc::miniupnpc)
+
+miniupnpc provides pkg-config modules:
+
+  # UPnP IGD client lightweight library
+  miniupnpc
+
+ncnn provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(ncnn CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE ncnn)
+
+ncnn provides pkg-config modules:
+
+  # high-performance neural network inference framework optimized for the mobile platform
+  ncnn
+
+The package nlohmann-json provides CMake targets:
+
+    find_package(nlohmann_json CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json)
+
+The package nlohmann-json can be configured to not provide implicit conversions via a custom triplet file:
+
+    set(nlohmann-json_IMPLICIT_CONVERSIONS OFF)
+
+For more information, see the docs here:
+
+    https://json.nlohmann.me/api/macros/json_use_implicit_conversions/
+
+openssl is compatible with built-in CMake targets:
+
+  find_package(OpenSSL REQUIRED)
+  target_link_libraries(main PRIVATE OpenSSL::SSL)
+  target_link_libraries(main PRIVATE OpenSSL::Crypto)
+
+opus provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(Opus CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE Opus::opus)
+
+opus provides pkg-config modules:
+
+  # Opus IETF audio codec ( build)
+  opus
+
+protobuf provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(protobuf CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE protobuf::libupb protobuf::libprotoc protobuf::libprotobuf protobuf::libprotobuf-lite)
+
+protobuf provides pkg-config modules:
+
+  # Google's Data Interchange Format
+  protobuf-lite
+
+  # Google's Data Interchange Format
+  protobuf
+
+Vulkan-Headers provides official find_package support:
+
+    find_package(VulkanHeaders CONFIG)
+    target_link_libraries(main PRIVATE Vulkan::Headers)
+
+The package vulkan-loader provides the vulkan loader.
+Please be aware of https://github.com/KhronosGroup/Vulkan-Loader/blob/main/docs/LoaderApplicationInterface.md#bundling-the-loader-with-an-application
+
+Completed submission of libevent[core,thread]:x64-windows@2.1.12+20230128#2 to 1 binary cache(s) in 429 ms
+Waiting for 1 remaining binary cache submissions...
+Completed submission of miniupnpc:x64-windows@2.3.4 to 1 binary cache(s) in 178 ms (1/1)
+All requested installations completed successfully in: 25 min
+-- Running vcpkg install - done
+-- Vulkan SDK gefunden: 1.4.363
+-- Found PkgConfig: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/x64-windows/tools/pkgconf/pkgconf.exe (found version "3.0.12")
+-- Checking for one of the modules 'speexdsp'
+-- Checking for module 'speexdsp'
+--   Package 'speexdsp' not found
+-- Speex DSP not found echo cancelling and noise suppression disabled
+CMake Warning (dev) at C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/vcpkg/scripts/buildsystems/vcpkg.cmake:908 (_find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+Call Stack (most recent call first):
+  third_party/chiaki-ng/CMakeLists.txt:121 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Could NOT find nanopb (missing: nanopb_DIR)
+-- Python install dir: C:/Users/Oliver/AppData/Local/Python/pythoncore-3.14-64/Lib/site-packages
+-- Checking for module 'libidn2'
+--   Package 'libidn2' not found
+-- Using CMake version 3.31.6
+-- curl version=[8.11.1-DEV]
+-- CMake platform flags: WIN32 MSVC VCPKG
+-- Performing Test HAVE_WIN32_WINNT
+-- Performing Test HAVE_WIN32_WINNT - Success
+-- Found _WIN32_WINNT=0x0a00
+-- Could NOT find Perl (missing: PERL_EXECUTABLE)
+CMake Warning at build/release/third_party/chiaki-ng-build/third-party/curl-patched-source/CMakeLists.txt:464 (message):
+  Perl not found.  Will not build manuals.
+
+
+-- Could NOT find ZLIB (missing: ZLIB_LIBRARY ZLIB_INCLUDE_DIR)
+-- Checking for module 'libnghttp2'
+--   Package 'libnghttp2' not found
+-- Could NOT find NGHTTP2 (missing: NGHTTP2_INCLUDE_DIR NGHTTP2_LIBRARY)
+-- Could NOT find Libidn2 (missing: LIBIDN2_INCLUDE_DIR LIBIDN2_LIBRARY)
+-- Checking for module 'libpsl'
+--   Package 'libpsl' not found
+-- Could NOT find Libpsl (missing: LIBPSL_INCLUDE_DIR LIBPSL_LIBRARY)
+CMake Warning at build/release/third_party/chiaki-ng-build/third-party/curl-patched-source/CMakeLists.txt:1161 (message):
+  libpsl is enabled, but not found.
+
+
+-- Checking for module 'libssh2'
+--   Package 'libssh2' not found
+-- Could NOT find Libssh2 (missing: LIBSSH2_INCLUDE_DIR LIBSSH2_LIBRARY)
+-- Protocols: http https ws wss
+-- Features: alt-svc AsynchDNS HSTS HTTPS-proxy IPv6 Kerberos Largefile NTLM SPNEGO SSL SSPI threadsafe UnixSockets
+-- Enabled SSL backends: Schannel
+-- Steam shortcut enabled
+-- FFmpeg shared libs: C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/x64-windows/lib/../bin/avcodec-63.dll;C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/x64-windows/lib/../bin/avformat-63.dll;C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/x64-windows/lib/../bin/avutil-61.dll;C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/x64-windows/lib/../bin/swscale-10.dll;C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/x64-windows/lib/../bin/swresample-7.dll
+-- FFmpeg stubs:
+-- FFmpeg built with OpenSSL:
+CMake Warning (dev) at C:/Program Files/CMake/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake:441 (message):
+  The package name passed to `find_package_handle_standard_args` (FFmpeg)
+  does not match the name of the calling package (FFMPEG).  This can lead to
+  problems in calling code that expects `find_package` result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  C:/Qt/6.12.1/msvc2022_64/lib/cmake/Qt6/FindFFmpeg.cmake:365 (find_package_handle_standard_args)
+  build/release/vcpkg_installed/x64-windows/share/ffmpeg/vcpkg-cmake-wrapper.cmake:27 (_find_package)
+  C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/vcpkg/scripts/buildsystems/vcpkg.cmake:862 (include)
+  third_party/chiaki-ng/CMakeLists.txt:166 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- FFMPEG Decoder enabled
+-- Could NOT find ILClient (missing: ILClient_libbcm_host_LIBRARY ILClient_libvcilcs_LIBRARY ILClient_libvchiq_arm_LIBRARY ILClient_libvcos_LIBRARY ILClient_INCLUDE_DIR ILClient_SOURCE_DIR)
+-- Pi Decoder disabled
+-- Checking for one of the modules 'json-c'
+-- Checking for one of the modules 'miniupnpc'
+-- Found OpenSSL: optimized;C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/x64-windows/lib/libcrypto.lib;debug;C:/Users/Oliver/Downloads/scamscaler/native/build/release/vcpkg_installed/x64-windows/debug/lib/libcrypto.lib (found version "3.5.10")
+-- Checking for one of the modules 'fftw3'
+CMake Error at C:/Program Files/CMake/share/cmake-3.31/Modules/FindPkgConfig.cmake:938 (message):
+  None of the required 'fftw3' found
+Call Stack (most recent call first):
+  third_party/chiaki-ng/CMakeLists.txt:220 (pkg_search_module)
+
+
+CMake Error at third_party/chiaki-ng/CMakeLists.txt:226 (message):
+
+
+                                CHIAKI_ENABLE_STEAMDECK_NATIVE is set to ON, but its dependencies
+  (HIDAPI & FFTW3) could not be resolved.
+
+
+-- Configuring incomplete, errors occurred!
+
+FEHLER: CMake-Konfiguration fehlgeschlagen.

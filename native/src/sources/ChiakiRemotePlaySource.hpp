@@ -1,6 +1,8 @@
 #pragma once
 #include "sources/VideoSource.hpp"
+#include "input/Ps5InputMapper.hpp"
 #include <atomic>
+#include <cstddef>
 #include <cstdint>
 #include <functional>
 #include <mutex>
@@ -17,12 +19,15 @@ struct Ps5PairingResult {
 
 /**
  * Wraps upstream chiaki-ng (libchiaki, AGPL-3.0) for real PlayStation 5 Remote Play.
- * Uses the upstream C API directly for both pairing (PIN registration) and streaming.
+ * Uses the upstream C API directly for pairing (PIN registration), H.264/HEVC video packet
+ * delivery to FfmpegVideoDecoder, and full DualSense controller state return channel.
  * Fetch upstream source via: native/scripts/fetch-third-party.ps1
  */
 class ChiakiRemotePlaySource final : public IVideoSource {
 public:
     using PairingCallback = std::function<void(Ps5PairingResult)>;
+    // Returns true if the packet was accepted by the decoder; false requests a fresh IDR keyframe from PS5.
+    using VideoPacketCallback = std::function<bool(const std::uint8_t* data, std::size_t size)>;
 
     ChiakiRemotePlaySource();
     ~ChiakiRemotePlaySource() override;
@@ -45,9 +50,12 @@ public:
                    std::uint32_t bitrate = 15000);
 
     bool start(FrameCallback onFrame) override;
+    bool startStream(VideoPacketCallback onVideoPacket);
     void stop() override;
 
-    // Sends right-stick input directly over the PS5 Remote Play return channel (no virtual driver needed).
+    // Sends full DualSense state (sticks, L2/R2 triggers, all buttons) directly over Remote Play.
+    bool sendFullControllerState(const input::Ps5ControllerState& state);
+    // Convenience wrapper for right-stick-only updates.
     bool sendControllerState(std::int16_t rightStickX, std::int16_t rightStickY);
 
     bool isConnected() const noexcept { return connected_.load(); }
@@ -57,10 +65,12 @@ private:
     struct Impl;
     Impl* impl_ = nullptr;
 
+    bool startInternal();
     void stopLocked();
 
     mutable std::mutex mutex_;
     FrameCallback callback_;
+    VideoPacketCallback videoPacketCb_;
     std::string host_;
     std::uint8_t registKey_[16]{};
     std::uint8_t morning_[16]{};

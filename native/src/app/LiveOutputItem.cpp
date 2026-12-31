@@ -1,6 +1,13 @@
 #include "app/LiveOutputItem.hpp"
 #include "gpu/D3D11VideoProcessor.hpp"
 #include "gpu/DxgiDesktopCapturer.hpp"
+#include "pipeline/RifeVulkanEngine.hpp"
+#include "pipeline/PipelineSupervisor.hpp"
+#include <QCoreApplication>
+#include <QDir>
+#include <QHoverEvent>
+#include <QKeyEvent>
+#include <QMouseEvent>
 #include <QSGSimpleTextureNode>
 #include <QQuickWindow>
 #include <QMetaObject>
@@ -12,6 +19,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <vector>
 
 #ifdef _WIN32
 #ifndef WIN32_LEAN_AND_MEAN
@@ -39,6 +47,70 @@ bool isColorNeutral(const pipeline::ColorGradingParams& p) {
         && std::fabs(p.shadows) < 0.005f
         && std::fabs(p.highlights) < 0.005f
         && !p.acesToneMap;
+}
+
+std::string findRifeModelDir() {
+    const QString appDir = QCoreApplication::applicationDirPath();
+    const QStringList candidates = {
+        appDir + QStringLiteral("/models/rife-v4.6"),
+        appDir + QStringLiteral("/../resources/models/rife-v4.6"),
+        QStringLiteral("models/rife-v4.6"),
+        QStringLiteral("resources/models/rife-v4.6"),
+    };
+    for (const QString& dir : candidates) {
+        if (QDir(dir).exists(QStringLiteral("flownet.param")) && QDir(dir).exists(QStringLiteral("flownet.bin"))) {
+            return dir.toStdString();
+        }
+    }
+    return {};
+}
+
+void packRgb24(const QImage& img, std::vector<std::uint8_t>& out) {
+    const int w = img.width();
+    const int h = img.height();
+    const std::size_t rowBytes = static_cast<std::size_t>(w) * 3;
+    out.resize(rowBytes * static_cast<std::size_t>(h));
+    for (int y = 0; y < h; ++y) {
+        std::memcpy(out.data() + static_cast<std::size_t>(y) * rowBytes, img.constScanLine(y), rowBytes);
+    }
+}
+
+void unpackRgb24(const std::vector<std::uint8_t>& src, QImage& img) {
+    const int w = img.width();
+    const int h = img.height();
+    const std::size_t rowBytes = static_cast<std::size_t>(w) * 3;
+    for (int y = 0; y < h; ++y) {
+        std::memcpy(img.scanLine(y), src.data() + static_cast<std::size_t>(y) * rowBytes, rowBytes);
+    }
+}
+
+input::Ps5InputMapper::KeyCode mapQtKey(int qtKey) noexcept {
+    using K = input::Ps5InputMapper::KeyCode;
+    switch (qtKey) {
+    case Qt::Key_W:         return K::W;
+    case Qt::Key_A:         return K::A;
+    case Qt::Key_S:         return K::S;
+    case Qt::Key_D:         return K::D;
+    case Qt::Key_Space:     return K::Space;
+    case Qt::Key_C:         return K::C;
+    case Qt::Key_Control:   return K::Ctrl;
+    case Qt::Key_R:         return K::R;
+    case Qt::Key_E:         return K::E;
+    case Qt::Key_Q:         return K::Q;
+    case Qt::Key_G:         return K::G;
+    case Qt::Key_Shift:     return K::Shift;
+    case Qt::Key_V:         return K::V;
+    case Qt::Key_Up:        return K::Up;
+    case Qt::Key_Down:      return K::Down;
+    case Qt::Key_Left:      return K::Left;
+    case Qt::Key_Right:     return K::Right;
+    case Qt::Key_Tab:       return K::Tab;
+    case Qt::Key_Return:
+    case Qt::Key_Enter:     return K::Enter;
+    case Qt::Key_Backspace: return K::Backspace;
+    case Qt::Key_F1:        return K::F1;
+    default:                return K::Unknown;
+    }
 }
 
 #ifdef _WIN32
@@ -147,21 +219,52 @@ private:
 
 LiveOutputItem::LiveOutputItem(QQuickItem* parent) : QQuickItem(parent) {
     setFlag(ItemHasContents, true);
+    setAcceptedMouseButtons(Qt::LeftButton | Qt::RightButton);
+    setAcceptHoverEvents(true);
+    mouseIdleTimer_.setSingleShot(true);
+    mouseIdleTimer_.setInterval(45);
+    connect(&mouseIdleTimer_, &QTimer::timeout, this, [this]() {
+        if (!ps5InputCaptured_) return;
+        ps5Input_.clearRightStick();
+        sendPs5InputIfChanged();
+    });
     startWorker();
 }
 
 LiveOutputItem::~LiveOutputItem() {
+    if (backend_) {
+        backend_->setPs5FrameCallback(nullptr);
+    }
     stopCamera();
     stopWorker();
 }
 
 void LiveOutputItem::setBridge(BackendBridge* bridge) {
     if (backend_.data() == bridge) return;
-    if (backend_) disconnect(backend_.data(), nullptr, this, nullptr);
+    if (backend_) {
+        backend_->setPs5FrameCallback(nullptr);
+        disconnect(backend_.data(), nullptr, this, nullptr);
+    }
+    setPs5InputCaptured(false);
     backend_ = bridge;
     if (backend_) {
+        backend_->setPs5FrameCallback([this](QImage frame) {
+            onPs5DecodedFrame(std::move(frame));
+        });
         connect(backend_.data(), &BackendBridge::sourceKindChanged,   this, [this]() {
+            if (backend_->sourceKind() != QStringLiteral("ps5")) {
+                setPs5InputCaptured(false);
+                std::scoped_lock plk(ps5FrameMutex_);
+                latestPs5Frame_ = {};
+                ps5FrameDirty_ = false;
+            }
             updateCameraState();
+            syncParamsToWorker();
+        });
+        connect(backend_.data(), &BackendBridge::ps5Changed,          this, [this]() {
+            if (!backend_->ps5Connected()) {
+                setPs5InputCaptured(false);
+            }
             syncParamsToWorker();
         });
         connect(backend_.data(), &BackendBridge::videoDevicesChanged, this, [this]() {
@@ -182,9 +285,27 @@ void LiveOutputItem::setBridge(BackendBridge* bridge) {
 void LiveOutputItem::setActive(bool active) {
     if (active_ == active) return;
     active_ = active;
+    if (!active_) setPs5InputCaptured(false);
     updateCameraState();
     syncParamsToWorker();
     emit activeChanged();
+}
+
+void LiveOutputItem::setPs5InputCaptured(bool captured) {
+    if (captured && (!backend_ || backend_->sourceKind() != QStringLiteral("ps5") || !backend_->ps5Connected())) {
+        captured = false;
+    }
+    if (ps5InputCaptured_ == captured) return;
+    ps5InputCaptured_ = captured;
+    hasLastMousePos_ = false;
+    mouseIdleTimer_.stop();
+    if (ps5InputCaptured_) {
+        forceActiveFocus();
+    } else {
+        ps5Input_.reset();
+        sendPs5InputIfChanged();
+    }
+    emit ps5InputCapturedChanged();
 }
 
 void LiveOutputItem::updateCameraState() {
@@ -210,9 +331,9 @@ void LiveOutputItem::updateCameraState() {
     const auto devices = QMediaDevices::videoInputs();
     QCameraDevice chosen;
     bool found = false;
-    for (const auto& d : devices) {
-        if (d.id() == targetId) {
-            chosen = d;
+    for (const auto& dev : devices) {
+        if (dev.id() == targetId) {
+            chosen = dev;
             found = true;
             break;
         }
@@ -260,14 +381,128 @@ void LiveOutputItem::onCameraVideoFrame(const QVideoFrame& frame) {
     paramCv_.notify_one();
 }
 
+void LiveOutputItem::onPs5DecodedFrame(QImage frame) {
+    if (frame.isNull()) return;
+    {
+        std::scoped_lock lk(ps5FrameMutex_);
+        latestPs5Frame_ = std::move(frame);
+        ps5FrameDirty_ = true;
+    }
+    paramCv_.notify_one();
+}
+
+void LiveOutputItem::sendPs5InputIfChanged() {
+    if (!backend_) return;
+    const auto next = ps5Input_.currentState();
+    if (next == lastSentPs5State_) return;
+    lastSentPs5State_ = next;
+    backend_->sendPs5ControllerState(next);
+}
+
+void LiveOutputItem::keyPressEvent(QKeyEvent* event) {
+    if (!ps5InputCaptured_ || !event || event->isAutoRepeat()) {
+        QQuickItem::keyPressEvent(event);
+        return;
+    }
+    if (event->key() == Qt::Key_Escape || event->key() == Qt::Key_F8) {
+        setPs5InputCaptured(false);
+        event->accept();
+        return;
+    }
+    const auto mapped = mapQtKey(event->key());
+    if (mapped != input::Ps5InputMapper::KeyCode::Unknown) {
+        ps5Input_.setKeyDown(mapped, true);
+        sendPs5InputIfChanged();
+        event->accept();
+        return;
+    }
+    QQuickItem::keyPressEvent(event);
+}
+
+void LiveOutputItem::keyReleaseEvent(QKeyEvent* event) {
+    if (!ps5InputCaptured_ || !event || event->isAutoRepeat()) {
+        QQuickItem::keyReleaseEvent(event);
+        return;
+    }
+    const auto mapped = mapQtKey(event->key());
+    if (mapped != input::Ps5InputMapper::KeyCode::Unknown) {
+        ps5Input_.setKeyDown(mapped, false);
+        sendPs5InputIfChanged();
+        event->accept();
+        return;
+    }
+    QQuickItem::keyReleaseEvent(event);
+}
+
+void LiveOutputItem::mousePressEvent(QMouseEvent* event) {
+    if (!event) return;
+    if (!ps5InputCaptured_) {
+        if (backend_ && backend_->sourceKind() == QStringLiteral("ps5") && backend_->ps5Connected()) {
+            setPs5InputCaptured(true);
+            lastMousePos_ = event->position();
+            hasLastMousePos_ = true;
+            event->accept();
+            return;
+        }
+        QQuickItem::mousePressEvent(event);
+        return;
+    }
+    ps5Input_.setMouseButtons(event->buttons().testFlag(Qt::LeftButton),
+                              event->buttons().testFlag(Qt::RightButton));
+    sendPs5InputIfChanged();
+    event->accept();
+}
+
+void LiveOutputItem::mouseReleaseEvent(QMouseEvent* event) {
+    if (!ps5InputCaptured_ || !event) {
+        QQuickItem::mouseReleaseEvent(event);
+        return;
+    }
+    ps5Input_.setMouseButtons(event->buttons().testFlag(Qt::LeftButton),
+                              event->buttons().testFlag(Qt::RightButton));
+    sendPs5InputIfChanged();
+    event->accept();
+}
+
+void LiveOutputItem::hoverMoveEvent(QHoverEvent* event) {
+    if (!ps5InputCaptured_ || !event || !backend_) {
+        QQuickItem::hoverMoveEvent(event);
+        return;
+    }
+    const QPointF cur = event->position();
+    if (hasLastMousePos_) {
+        const float dx = static_cast<float>(cur.x() - lastMousePos_.x());
+        const float dy = static_cast<float>(cur.y() - lastMousePos_.y());
+        if (std::fabs(dx) > 0.01f || std::fabs(dy) > 0.01f) {
+            ps5Input_.applyMouseDelta(dx, dy, backend_->currentMouseConfig());
+            sendPs5InputIfChanged();
+            mouseIdleTimer_.start();
+        }
+    }
+    lastMousePos_ = cur;
+    hasLastMousePos_ = true;
+    event->accept();
+}
+
+void LiveOutputItem::focusOutEvent(QFocusEvent* event) {
+    if (ps5InputCaptured_) {
+        setPs5InputCaptured(false);
+    }
+    QQuickItem::focusOutEvent(event);
+}
+
 void LiveOutputItem::syncParamsToWorker() {
     {
         std::scoped_lock lock(paramMutex_);
         if (backend_) {
             params_.sourceKind = backend_->sourceKind();
-            params_.shouldCapture = active_ && (params_.sourceKind == QStringLiteral("local_pc") || params_.sourceKind == QStringLiteral("hdmi"));
+            params_.shouldCapture = active_ && (params_.sourceKind == QStringLiteral("local_pc")
+                                             || params_.sourceKind == QStringLiteral("hdmi")
+                                             || params_.sourceKind == QStringLiteral("ps5"));
             params_.captureFps = std::clamp(backend_->captureFps(), 15, 60);
             params_.fullHdCapture = backend_->captureQuality() == QStringLiteral("fhd");
+            params_.frameGenEnabled = backend_->frameGenEnabled();
+            params_.internalHeight = backend_->internalHeight();
             params_.splitCompare = backend_->splitCompareEnabled();
             params_.splitPos = std::clamp(backend_->splitPosition(), 0.05, 0.95);
             params_.sharpness = backend_->sharpness();
@@ -420,6 +655,24 @@ QImage LiveOutputItem::processFrameCpuFallback(const QImage& raw, const WorkerPa
     return out;
 }
 
+void LiveOutputItem::pushProcessedFrame(QImage frame, bool& hadFrame) {
+    if (frame.isNull()) return;
+    {
+        std::scoped_lock flock(frameMutex_);
+        pendingFrame_ = std::move(frame);
+        frameDirty_ = true;
+    }
+    const bool notifyHasFrame = !hadFrame;
+    hadFrame = true;
+    QMetaObject::invokeMethod(this, [this, notifyHasFrame]() {
+        if (notifyHasFrame && !hasFrame_) {
+            hasFrame_ = true;
+            emit hasFrameChanged();
+        }
+        update();
+    }, Qt::QueuedConnection);
+}
+
 void LiveOutputItem::workerLoop() {
 #ifdef _WIN32
     gpu::D3D11VideoProcessor gpuProc;
@@ -432,6 +685,16 @@ void LiveOutputItem::workerLoop() {
     UINT lastDxgiW = 0, lastDxgiH = 0;
     auto lastDxgiRetry = std::chrono::steady_clock::now();
 #endif
+    pipeline::RifeVulkanEngine rife;
+    pipeline::PipelineSupervisor supervisor;
+    bool rifeTriedInit = false;
+    auto rifeCooldownUntil = std::chrono::steady_clock::time_point{};
+    int prevRifeW = 0;
+    int prevRifeH = 0;
+    std::vector<std::uint8_t> rifePrevBuf;
+    std::vector<std::uint8_t> rifeCurBuf;
+    std::vector<std::uint8_t> rifeMidBuf;
+
     bool hadFrame = false;
     QString prevSource;
 
@@ -466,6 +729,9 @@ void LiveOutputItem::workerLoop() {
 
         if (wp.sourceKind != prevSource) {
             prevSource = wp.sourceKind;
+            rifePrevBuf.clear();
+            prevRifeW = 0;
+            prevRifeH = 0;
             if (hadFrame) {
                 hadFrame = false;
                 {
@@ -490,10 +756,50 @@ void LiveOutputItem::workerLoop() {
 #endif
         }
 
+        // Lazy one-time initialization of persistent RIFE Vulkan engine (never spawns CLI per frame)
+        if (wp.frameGenEnabled && !rife.isReady() && !rifeTriedInit && pipeline::RifeVulkanEngine::isModuleAvailable()) {
+            rifeTriedInit = true;
+            const std::string modelDir = findRifeModelDir();
+            if (!modelDir.empty()) {
+                pipeline::RifeInitOptions opts{};
+                opts.modelDir = modelDir;
+                opts.internalHeight = wp.internalHeight;
+                opts.internalWidth = wp.internalHeight <= 720 ? 1280 : (wp.internalHeight <= 900 ? 1600 : 1920);
+                rife.initialize(opts);
+            }
+        }
+
         const auto frameStart = std::chrono::steady_clock::now();
         QImage processed;
 
-        if (wp.sourceKind == QStringLiteral("hdmi")) {
+        if (wp.sourceKind == QStringLiteral("ps5")) {
+            QImage ps5Raw;
+            {
+                std::scoped_lock plk(ps5FrameMutex_);
+                if (ps5FrameDirty_) {
+                    ps5Raw = std::move(latestPs5Frame_);
+                    ps5FrameDirty_ = false;
+                }
+            }
+            if (!ps5Raw.isNull()) {
+#ifdef _WIN32
+                if (gpuReady) {
+                    gpu::GpuProcessParams gp{};
+                    gp.targetMaxW = wp.fullHdCapture ? 1920 : 1280;
+                    gp.targetMaxH = wp.fullHdCapture ? 1080 : 720;
+                    gp.splitCompare = wp.splitCompare;
+                    gp.splitPos = wp.splitPos;
+                    gp.sharpness = wp.sharpness;
+                    gp.upscalerMode = wp.upscalerMode;
+                    gp.color = wp.color;
+                    processed = gpuProc.processCpuImage(ps5Raw, gp);
+                }
+#endif
+                if (processed.isNull()) {
+                    processed = processFrameCpuFallback(ps5Raw, wp);
+                }
+            }
+        } else if (wp.sourceKind == QStringLiteral("hdmi")) {
             QImage camRaw;
             {
                 std::scoped_lock clk(camFrameMutex_);
@@ -549,14 +855,8 @@ void LiveOutputItem::workerLoop() {
                     lastDxgiH = fh;
                     processed = gpuProc.processGpuTexture(gpuTex.Get(), fw, fh, gp);
                 } else if (res == gpu::CaptureResult::NoChange && settingsChanged && lastDxgiTex) {
-                    // Re-grade cached GPU frame immediately when user drags a slider on a static screen!
                     processed = gpuProc.processGpuTexture(lastDxgiTex.Get(), lastDxgiW, lastDxgiH, gp);
-                } else if (res == gpu::CaptureResult::NeedReinit) {
-                    dxgiCap.release();
-                    lastDxgiTex.Reset();
-                    dxgiReady = false;
-                    lastDxgiRetry = std::chrono::steady_clock::now();
-                } else if (res == gpu::CaptureResult::Unavailable) {
+                } else if (res == gpu::CaptureResult::NeedReinit || res == gpu::CaptureResult::Unavailable) {
                     dxgiCap.release();
                     lastDxgiTex.Reset();
                     dxgiReady = false;
@@ -564,7 +864,6 @@ void LiveOutputItem::workerLoop() {
                 }
             }
 
-            // Clean automatic fallback to Win32 GDI BitBlt if DXGI Desktop Duplication is unavailable
             if (!dxgiReady) {
                 QImage raw = gdiCap.grab(wp.fullHdCapture);
                 if (!raw.isNull()) {
@@ -579,34 +878,67 @@ void LiveOutputItem::workerLoop() {
 #endif
         }
 
+        const auto targetInterval = std::chrono::milliseconds(std::max(16, 1000 / std::max(15, wp.captureFps)));
+
         if (!processed.isNull()) {
-            {
-                std::scoped_lock flock(frameMutex_);
-                pendingFrame_ = std::move(processed);
-                frameDirty_ = true;
-            }
-            const bool notifyHasFrame = !hadFrame;
-            hadFrame = true;
-            QMetaObject::invokeMethod(this, [this, notifyHasFrame]() {
-                if (notifyHasFrame && !hasFrame_) {
-                    hasFrame_ = true;
-                    emit hasFrameChanged();
+            const auto now = std::chrono::steady_clock::now();
+            const bool allowRife = wp.frameGenEnabled && rife.isReady() && now >= rifeCooldownUntil && !wp.splitCompare;
+            if (allowRife) {
+                QImage curRgb = processed.convertToFormat(QImage::Format_RGB888);
+                const int w = curRgb.width();
+                const int h = curRgb.height();
+                packRgb24(curRgb, rifeCurBuf);
+                if (!rifePrevBuf.empty() && prevRifeW == w && prevRifeH == h) {
+                    const std::size_t bytes = static_cast<std::size_t>(w) * static_cast<std::size_t>(h) * 3;
+                    if (rifeMidBuf.size() != bytes) rifeMidBuf.resize(bytes);
+
+                    if (rife.interpolateRgb(rifePrevBuf.data(), rifeCurBuf.data(), rifeMidBuf.data(), w, h, 0.5f)) {
+                        QImage midImg(w, h, QImage::Format_RGB888);
+                        unpackRgb24(rifeMidBuf, midImg);
+                        pushProcessedFrame(std::move(midImg), hadFrame);
+
+                        pipeline::PipelineRuntimeConfig rcfg{};
+                        rcfg.internalHeight = h;
+                        const auto fb = supervisor.evaluateFrameBudget(rife.lastInferenceMs(), 0, rcfg);
+                        if (fb.downgraded) {
+                            rifeCooldownUntil = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+                        }
+
+                        const auto halfWait = targetInterval / 2;
+                        if (halfWait.count() > 2 && !stopRequested_.load()) {
+                            std::unique_lock lock(paramMutex_);
+                            paramCv_.wait_for(lock, halfWait, [this]() { return stopRequested_.load() || !params_.shouldCapture; });
+                        }
+                    }
                 }
-                update();
-            }, Qt::QueuedConnection);
+                rifePrevBuf.swap(rifeCurBuf);
+                prevRifeW = w;
+                prevRifeH = h;
+            } else {
+                rifePrevBuf.clear();
+                prevRifeW = 0;
+                prevRifeH = 0;
+            }
+
+            pushProcessedFrame(std::move(processed), hadFrame);
         }
 
-        const auto targetInterval = std::chrono::milliseconds(std::max(16, 1000 / std::max(15, wp.captureFps)));
         const auto elapsed = std::chrono::steady_clock::now() - frameStart;
         if (elapsed < targetInterval) {
             std::unique_lock lock(paramMutex_);
             paramCv_.wait_for(lock, targetInterval - elapsed, [this]() {
                 if (stopRequested_.load() || paramsDirty_ || !params_.shouldCapture) return true;
-                std::scoped_lock clk(camFrameMutex_);
-                return camFrameDirty_;
+                {
+                    std::scoped_lock clk(camFrameMutex_);
+                    if (camFrameDirty_) return true;
+                }
+                std::scoped_lock plk(ps5FrameMutex_);
+                return ps5FrameDirty_;
             });
         }
     }
+
+    rife.shutdown();
 }
 
 QSGNode* LiveOutputItem::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData*) {

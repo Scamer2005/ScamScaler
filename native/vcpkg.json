@@ -5,10 +5,18 @@
   "description": "GTX 1060-optimized PS5 Remote Play, capture, RIFE Vulkan interpolation and color grading desktop app.",
   "dependencies": [
     "ffmpeg",
-    "ncnn",
+    {
+      "name": "ncnn",
+      "features": [
+        "vulkan"
+      ]
+    },
     "opus",
     "openssl",
     "protobuf",
+    "json-c",
+    "miniupnpc",
+    "libevent",
     "nlohmann-json",
     "vulkan-headers",
     "vulkan-loader"

@@ -7,6 +7,7 @@
 #include "pipeline/PipelineSupervisor.hpp"
 #include "pipeline/FrameSlotPool.hpp"
 #include "input/KmTranslator.hpp"
+#include "input/Ps5InputMapper.hpp"
 #include "updater/SemVer.hpp"
 
 int main() {
@@ -82,6 +83,24 @@ int main() {
     assert(v110 > v100);
     assert(!vBeta.valid);
 
-    std::cout << "All 6 ScamScaler C++20 core unit tests PASSED.\n";
+    // 7. PS5 keyboard/mouse -> DualSense mapping (no ViGEmBus driver needed)
+    Ps5InputMapper mapper;
+    assert(mapper.currentState() == Ps5ControllerState{});
+    mapper.setKeyDown(Ps5InputMapper::KeyCode::W, true);
+    mapper.setKeyDown(Ps5InputMapper::KeyCode::D, true);
+    mapper.setKeyDown(Ps5InputMapper::KeyCode::Space, true);
+    mapper.setMouseButtons(true, true);
+    MouseTranslationConfig ps5MouseCfg{};
+    mapper.applyMouseDelta(20.0f, -10.0f, ps5MouseCfg);
+    const auto st = mapper.currentState();
+    assert(st.leftX > 20000 && st.leftX < 25000);
+    assert(st.leftY < -20000 && st.leftY > -25000);
+    assert(st.l2 == 255 && st.r2 == 255);
+    assert((st.buttons & static_cast<std::uint32_t>(Ps5Button::Cross)) != 0);
+    assert(st.rightX > 0 && st.rightY < 0);
+    mapper.reset();
+    assert(mapper.currentState() == Ps5ControllerState{});
+
+    std::cout << "All 7 ScamScaler C++20 core unit tests PASSED.\n";
     return 0;
 }

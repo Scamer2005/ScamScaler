@@ -88,7 +88,10 @@ bool FfmpegVideoDecoder::decodePacket(const std::uint8_t* data, std::size_t size
     impl_->pkt->data = const_cast<uint8_t*>(data);
     impl_->pkt->size = static_cast<int>(size);
 
-    if (avcodec_send_packet(impl_->ctx, impl_->pkt) < 0) return false;
+    const int sendRes = avcodec_send_packet(impl_->ctx, impl_->pkt);
+    impl_->pkt->data = nullptr;
+    impl_->pkt->size = 0;
+    if (sendRes < 0) return false;
 
     bool decodedAny = false;
     while (avcodec_receive_frame(impl_->ctx, impl_->frame) == 0) {

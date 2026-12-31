@@ -7,7 +7,7 @@ namespace scamscaler::pipeline {
 
 struct RifeInitOptions {
     int gpuIndex = 0;
-    std::string modelDir = "models/rife-v4.6-lite";
+    std::string modelDir = "models/rife-v4.6";
     int internalWidth = 1280;
     int internalHeight = 720;
     bool uhdMode = false;
@@ -17,12 +17,15 @@ struct RifeInitOptions {
 
 /**
  * Persistent Vulkan ncnn inference engine wrapping nihui/rife-ncnn-vulkan.
+ * Auto-discovers input/output blob names from flownet.param (works with rife-v4.6 and earlier).
  * Loads network weights ONCE at startup/profile change — NEVER spawns CLI per frame.
  */
 class RifeVulkanEngine {
 public:
     RifeVulkanEngine();
     ~RifeVulkanEngine();
+
+    static bool isModuleAvailable() noexcept;
 
     bool initialize(const RifeInitOptions& opts);
     bool interpolateRgb(const std::uint8_t* frame0,

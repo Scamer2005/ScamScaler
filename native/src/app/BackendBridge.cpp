@@ -1,4 +1,5 @@
 #include "app/BackendBridge.hpp"
+#include "pipeline/RifeVulkanEngine.hpp"
 #include "updater/ConfigStore.hpp"
 #include "updater/SemVer.hpp"
 #include <QMetaObject>
@@ -51,6 +52,11 @@ BackendBridge::BackendBridge(QObject* parent)
         ? (ps5Paired() ? trText(QStringLiteral("Paired — ready to connect"), QStringLiteral("Gekoppelt — bereit zum Verbinden"))
                        : trText(QStringLiteral("Not paired yet"), QStringLiteral("Noch nicht gekoppelt")))
         : trText(QStringLiteral("Setup required (run fetch-third-party.ps1 & rebuild)"), QStringLiteral("Modul fehlt (fetch-third-party.ps1 ausführen & neu bauen)"));
+}
+
+BackendBridge::~BackendBridge() {
+    ps5_.stop();
+    ps5Decoder_.shutdown();
 }
 
 QString BackendBridge::trText(const QString& en, const QString& de) const {
@@ -464,6 +470,24 @@ bool BackendBridge::ps5ModuleReady() const {
     return sources::ChiakiRemotePlaySource::isModuleAvailable();
 }
 
+bool BackendBridge::ffmpegModuleReady() const {
+    return pipeline::FfmpegVideoDecoder::isAvailable();
+}
+
+bool BackendBridge::rifeModuleReady() const {
+    return pipeline::RifeVulkanEngine::isModuleAvailable();
+}
+
+void BackendBridge::setPs5FrameCallback(std::function<void(QImage)> cb) {
+    std::scoped_lock lk(ps5FrameCbMutex_);
+    ps5FrameCb_ = std::move(cb);
+}
+
+bool BackendBridge::sendPs5ControllerState(const input::Ps5ControllerState& state) {
+    if (!ps5_.isConnected()) return false;
+    return ps5_.sendFullControllerState(state);
+}
+
 void BackendBridge::setPs5Host(const QString& host) {
     const QString trimmed = host.trimmed();
     if (ps5Host_ == trimmed) return;
@@ -540,13 +564,44 @@ void BackendBridge::connectPs5() {
         std::memcpy(rkBuf, rk.constData(), 16);
         std::memcpy(mkBuf, mk.constData(), 16);
     }
+    if (!ffmpegModuleReady()) {
+        ps5Status_ = trText(QStringLiteral("FFmpeg decoder missing — rebuild with -UseVcpkg"),
+                            QStringLiteral("FFmpeg-Decoder fehlt — mit -UseVcpkg neu bauen"));
+        emit ps5Changed();
+        emit toastRequested(ps5Status_, QStringLiteral("info"));
+        return;
+    }
+
+    ps5_.stop();
+    ps5Decoder_.shutdown();
+
+    const bool decOk = ps5Decoder_.initialize(false /* H.264 */, [this](QImage frame) {
+        std::function<void(QImage)> cb;
+        {
+            std::scoped_lock lk(ps5FrameCbMutex_);
+            cb = ps5FrameCb_;
+        }
+        if (cb) cb(std::move(frame));
+    });
+    if (!decOk) {
+        ps5Status_ = trText(QStringLiteral("Could not start video decoder"),
+                            QStringLiteral("Video-Decoder konnte nicht gestartet werden"));
+        emit ps5Changed();
+        emit toastRequested(ps5Status_, QStringLiteral("info"));
+        return;
+    }
+
     const std::uint32_t w = internalHeight_ <= 720 ? 1280u : 1920u;
     const std::uint32_t h = internalHeight_ <= 720 ? 720u : 1080u;
     ps5_.configure(ps5Host_.toStdString(), rkBuf, mkBuf, w, h, 60u, 15000u);
-    if (ps5_.start(nullptr)) {
+    const bool started = ps5_.startStream([this](const std::uint8_t* data, std::size_t size) {
+        return ps5Decoder_.decodePacket(data, size);
+    });
+    if (started) {
         ps5Status_ = trText(QStringLiteral("Connected to PS5"), QStringLiteral("Mit PS5 verbunden"));
         emit toastRequested(ps5Status_, QStringLiteral("success"));
     } else {
+        ps5Decoder_.shutdown();
         ps5Status_ = trText(QStringLiteral("Could not connect — check PS5 power & IP"),
                             QStringLiteral("Verbindung fehlgeschlagen — PS5 & IP prüfen"));
         emit toastRequested(ps5Status_, QStringLiteral("info"));
@@ -556,6 +611,7 @@ void BackendBridge::connectPs5() {
 
 void BackendBridge::disconnectPs5() {
     ps5_.stop();
+    ps5Decoder_.shutdown();
     ps5Status_ = ps5Paired()
         ? trText(QStringLiteral("Disconnected — ready to connect"), QStringLiteral("Getrennt — bereit zum Verbinden"))
         : trText(QStringLiteral("Not paired yet"), QStringLiteral("Noch nicht gekoppelt"));
@@ -564,6 +620,7 @@ void BackendBridge::disconnectPs5() {
 
 void BackendBridge::forgetPs5() {
     ps5_.stop();
+    ps5Decoder_.shutdown();
     ps5RegistKeyHex_.clear();
     ps5MorningHex_.clear();
     ps5Status_ = trText(QStringLiteral("Pairing removed"), QStringLiteral("Kopplung entfernt"));

@@ -40,6 +40,10 @@ if (-not $SkipChiaki) {
         git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/chiaki-ng/chiaki-ng.git $chiakiDir
         Write-Host "[OK] chiaki-ng cloned." -ForegroundColor Green
     }
+    $patchScript = Join-Path $PSScriptRoot "patch-chiaki-msvc.ps1"
+    if (Test-Path $patchScript) {
+        & $patchScript -ChiakiDir $chiakiDir
+    }
 }
 
 # 2. AMD FidelityFX FSR 1.0 (official MIT headers)
@@ -93,4 +97,4 @@ if (-not $SkipRife) {
 
 Write-Host ""
 Write-Host "Done. Rebuild ScamScaler with:" -ForegroundColor Green
-Write-Host "  powershell -ExecutionPolicy Bypass -File .\build-release.ps1 -Clean" -ForegroundColor White
+Write-Host "  powershell -ExecutionPolicy Bypass -File .\native\build-release.ps1 -UseVcpkg" -ForegroundColor White
